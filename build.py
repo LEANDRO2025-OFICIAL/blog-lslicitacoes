@@ -114,6 +114,10 @@ PUBLICOS = [("orgaos", "Para órgãos públicos", "/para-orgaos-publicos/", "Sou
              "Prazos, impugnação, recursos e oportunidades de negócio.")]
 
 
+def tem(arquivo):
+    return (RAIZ / "tema" / arquivo).exists()
+
+
 def secao(p):
     return "artigos" if p["tipo"] == "artigo" else "noticias"
 
@@ -207,7 +211,7 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
 </body>
 </html>
 """
-    return doc.replace('href="/', f'href="{BASE}/')
+    return doc.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
 
 
 def cartao(p, nivel=3, destaque=False):
@@ -232,6 +236,7 @@ def pagina_post(p, posts):
           "headline": p["titulo"], "description": p["resumo"], "datePublished": p["data"],
           "dateModified": p.get("atualizado", p["data"]), "inLanguage": "pt-BR",
           "author": {"@type": "Person", "name": CONF["autor"],
+                     "image": CONF["url"].rstrip("/") + "/leandro-santos-retrato.webp",
                      "url": f"https://www.instagram.com/{CONF['instagram_autor']}/"},
           "publisher": {"@type": "Organization", "name": CONF["empresa"]},
           "mainEntityOfPage": CONF["url"].rstrip("/") + caminho}
@@ -245,7 +250,9 @@ def pagina_post(p, posts):
         f'<a href="/temas/{slugify(t)}/">{html.escape(t)}</a>' for t in p["tags"]) + "</p>"
     atual = f'<span>Atualizado em {data_br(p["atualizado"])}</span>' if p.get("atualizado") else ""
     quem = f'<span class="para">{html.escape(para_quem(p))}</span>' if p.get("publico") else ""
-    meta = (f'<p class="meta"><span>Por {CONF["autor"]}</span><time datetime="{p["data"]}">{data_br(p["data"])}</time>'
+    avatar = ('<img class="avatar" src="/leandro-santos-avatar.webp" alt="" width="36" height="36">'
+              if tem("leandro-santos-avatar.webp") else "")
+    meta = (f'<p class="meta"><span class="autor">{avatar}Por <a href="/sobre/">{CONF["autor"]}</a></span><time datetime="{p["data"]}">{data_br(p["data"])}</time>'
             f'{atual}<span>{p.get("leitura", "5")} min de leitura</span>{quem}</p>')
     video = ""
     if p.get("video"):
@@ -321,8 +328,11 @@ def main():
         recentes = (f'<section class="faixa bloco"><h2 class="titulo-bloco">Mais recentes</h2>'
                     f'{cartao(posts[0], destaque=True)}'
                     f'<div class="lista lista-3">{"".join(cartao(p) for p in posts[1:7])}</div></section>')
-    home = f"""<section class="heroi"><div class="faixa">
-<span class="paragrafo" aria-hidden="true">§</span>
+    figura = '<span class="paragrafo" aria-hidden="true">§</span>'
+    if tem("leandro-santos-capa.webp"):
+        figura = (f'<figure class="heroi-foto"><img src="/leandro-santos-capa.webp" alt="{CONF["autor"]}" '
+                  f'width="899" height="1270" fetchpriority="high"><figcaption>{CONF["autor"]}, autor do blog</figcaption></figure>')
+    home = f"""<section class="heroi{' heroi-com-foto' if tem("leandro-santos-capa.webp") else ''}">{figura}<div class="faixa">
 <h1>{CONF['chamada']}</h1>
 <p class="linha-fina">{CONF['descricao']}</p>
 <div class="portas">{portas}</div>
@@ -347,9 +357,14 @@ def main():
 
     for f in sorted((RAIZ / "conteudo" / "paginas").glob("*.md")):
         p = le_post(f); c = f"/{p['slug']}/"
+        retrato = ""
+        if p["slug"] == "sobre" and tem("leandro-santos-retrato.webp"):
+            retrato = (f'<figure class="retrato"><img src="/leandro-santos-retrato.webp" alt="{CONF["autor"]}" '
+                       f'width="640" height="800"><figcaption>{CONF["autor"]}</figcaption></figure>')
         grava(c, pagina(p["titulo"], p["resumo"], c,
               f'<article class="post">{capa(p["titulo"], html.escape(p["resumo"]))}'
-              f'<div class="faixa leitura leitura-simples"><div class="texto">{p["corpo"]}</div></div></article>'))
+              f'<div class="faixa leitura leitura-simples{" com-retrato" if retrato else ""}">{retrato}'
+              f'<div class="texto">{p["corpo"]}</div></div></article>'))
         urls.append(c)
 
     base = CONF["url"].rstrip("/")

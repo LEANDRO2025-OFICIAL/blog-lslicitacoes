@@ -51,6 +51,21 @@ a{color:inherit}
 .porta span{font-size:.92rem;color:#C5CDDB}
 .porta em{font-style:normal;font-size:.82rem;color:var(--ouro);margin-top:.35rem}
 
+/* Foto do autor na capa: fundo à direita, dissolvido no marinho */
+.heroi-foto{position:absolute;right:max(0px,calc(50vw - 46rem));bottom:0;top:0;margin:0;width:min(46%,36rem)}
+.heroi-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 42%),linear-gradient(to top,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 42%),linear-gradient(to top,transparent,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.heroi-foto figcaption{position:absolute;right:1.25rem;bottom:1.1rem;font-size:.8rem;color:var(--ouro-claro)}
+.heroi-com-foto h1{max-width:12ch}
+.avatar{width:2.25rem;height:2.25rem;border-radius:50%;border:1.5px solid var(--ouro);object-fit:cover;margin-right:.6rem}
+.meta .autor{display:inline-flex;align-items:center}
+.meta a{color:#fff;text-decoration:none}
+.meta a:hover{text-decoration:underline;text-decoration-color:var(--ouro)}
+.meta{align-items:center}
+.leitura.com-retrato{grid-template-columns:minmax(0,43rem) 19rem;justify-content:space-between;gap:3rem}
+.retrato{grid-column:2;grid-row:1;align-self:start;margin:0}
+.retrato img{width:100%;height:auto;display:block;border-bottom:3px solid var(--ouro)}
+.retrato figcaption{margin-top:.6rem;font-size:.85rem;color:var(--suave)}
+
 /* Capa das páginas internas */
 .capa{background:var(--marinho);color:var(--creme);border-bottom:3px solid var(--ouro)}
 .capa .faixa{padding-top:clamp(2.25rem,5vw,4rem);padding-bottom:clamp(2rem,4vw,3.25rem)}
@@ -161,7 +176,14 @@ tbody tr:nth-child(even){background:var(--sup)}
 }
 
 @media (min-width:36.01rem){th{white-space:nowrap}}
+@media (min-width:92rem){.heroi-foto::after{content:"";position:absolute;inset:0 0 0 auto;width:30%;background:linear-gradient(to right,transparent,var(--marinho))}}
 @media (max-width:60rem){
+  .leitura.com-retrato{grid-template-columns:minmax(0,43rem);justify-content:start;gap:0}
+  .retrato{grid-column:1;grid-row:auto;max-width:16rem;margin-bottom:2rem}
+  .heroi-foto{position:relative;right:auto;width:min(100%,27rem);height:21rem;margin-left:auto}
+  .heroi-foto img{object-position:50% 10%;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to top,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to top,transparent,#000 45%)}
+  .heroi-foto figcaption{display:none}
+  .heroi-com-foto .faixa{margin-top:-6.5rem;padding-top:0}
   .item-destaque{display:block}
   .item-destaque h3{margin-bottom:.8rem}
   .item-destaque .item-resumo{margin-top:0}
@@ -179,6 +201,8 @@ tbody tr:nth-child(even){background:var(--sup)}
   .selo{width:1.75rem;height:1.75rem;font-size:1rem}
   .nav{gap:1rem;font-size:.9rem}
   .portas,.lista-2,.trilhas{grid-template-columns:1fr}
+  .heroi-foto{height:19rem}
+  .heroi-foto img{-webkit-mask-image:linear-gradient(to top,transparent,#000 45%);mask-image:linear-gradient(to top,transparent,#000 45%)}
   .paragrafo{right:-3.5rem;top:38%;opacity:.5}
   .texto{font-size:1.12rem;line-height:1.68}
   th,td{padding:.65rem .6rem}
