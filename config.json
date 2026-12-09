@@ -1,0 +1,31 @@
+{
+  "titulo": "LS Licitações",
+  "subtitulo": "Notícias e artigos sobre a Lei 14.133",
+  "chamada": "Licitação explicada por quem está dentro dela.",
+  "descricao": "Notícias e guias práticos sobre licitações, contratos, PPPs, concessões e os grandes leilões da B3, para órgãos públicos e fornecedores, sempre com a fonte oficial.",
+  "url": "https://leandro2025-oficial.github.io/blog-lslicitacoes",
+  "autor": "Leandro Santos",
+  "empresa": "LS Licitações",
+  "instagram_autor": "oficialleandrosantos",
+  "instagram_empresa": "lslicitacoes",
+  "youtube": "https://www.youtube.com/@lslicitacoes",
+  "youtube_nome": "@lslicitacoes",
+  "trilhas": [
+    [
+      "Licitações",
+      "Edital, prazos, pesquisa de preços, dispensa e recursos."
+    ],
+    [
+      "Contratos",
+      "Execução, fiscalização, aditivos, reequilíbrio e sanções."
+    ],
+    [
+      "PPPs e concessões",
+      "Parcerias público-privadas e concessões de serviços e infraestrutura."
+    ],
+    [
+      "Leilões da B3",
+      "Os grandes leilões de concessões e privatizações realizados na B3."
+    ]
+  ]
+}
