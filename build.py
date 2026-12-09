@@ -107,11 +107,46 @@ def le_post(p):
 
 
 # ---------- Layout ----------
+TEMAS = [(t, d, slugify(t)) for t, d in CONF["trilhas"]]
+PUBLICOS = [("orgaos", "Para órgãos públicos", "/para-orgaos-publicos/", "Sou de órgão público",
+             "Planejamento, pesquisa de preços, edital e fiscalização."),
+            ("fornecedores", "Para fornecedores", "/para-fornecedores/", "Sou fornecedor",
+             "Prazos, impugnação, recursos e oportunidades de negócio.")]
+
+
+def secao(p):
+    return "artigos" if p["tipo"] == "artigo" else "noticias"
+
+
+def nome_tipo(p):
+    return "Artigo" if p["tipo"] == "artigo" else "Notícia"
+
+
+def serve(p, chave):
+    """O texto interessa a este público? (campo 'publico' do cabeçalho)"""
+    pub = p.get("publico", "").lower()
+    return ("rgãos" in pub) if chave == "orgaos" else ("ornecedores" in pub)
+
+
+def para_quem(p):
+    pub = p.get("publico", "")
+    return f"Para {pub[0].lower()}{pub[1:]}" if pub else ""
+
+
+def conta(n):
+    return "Em breve" if n == 0 else ("1 texto" if n == 1 else f"{n} textos")
+
+
 def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
     url = CONF["url"].rstrip("/") + caminho
     t = titulo if titulo == CONF["titulo"] else f"{titulo} | {CONF['titulo']}"
-    nav = "".join(f'<a href="{h}">{n}</a>' for n, h in
-                  [("Artigos", "/artigos/"), ("Notícias", "/noticias/"), ("Sobre", "/sobre/")])
+
+    def elo(n, h):
+        aqui = ' aria-current="page"' if caminho.startswith(h) else ""
+        return f'<a href="{h}"{aqui}>{n}</a>'
+    nav = "".join(elo(n, h) for n, h in [("Artigos", "/artigos/"), ("Notícias", "/noticias/"), ("Sobre", "/sobre/")])
+    temas = "".join(elo(n, f"/temas/{s}/") for n, _, s in TEMAS)
+    temas_rodape = "".join(f'<li><a href="/temas/{s}/">{n}</a></li>' for n, _, s in TEMAS)
     doc = f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -119,31 +154,54 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(t)}</title>
 <meta name="description" content="{html.escape(descricao)}">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{tipo}">
 <meta property="og:title" content="{html.escape(titulo)}">
 <meta property="og:description" content="{html.escape(descricao)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{CONF['url'].rstrip('/')}/og.png">
 <meta property="og:site_name" content="{CONF['titulo']}">
 <meta property="og:locale" content="pt_BR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{CONF['titulo']}" href="/feed.xml">
+<link rel="preload" href="/fontes/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo.css">
 {extra_head}
 </head>
 <body>
-<header class="topo"><div class="faixa">
-<a class="marca" href="/"><span class="selo">§</span> {CONF['titulo']}</a>
-<nav>{nav}</nav>
-</div></header>
-<main>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+<div class="faixa topo-linha">
+<a class="marca" href="/"><span class="selo" aria-hidden="true">§</span>{CONF['titulo']}</a>
+<nav class="nav" aria-label="Seções">{nav}</nav>
+</div>
+<nav class="temas-nav" aria-label="Temas"><div class="faixa">{temas}</div></nav>
+</header>
+<main id="conteudo">
 {corpo}
 </main>
 <footer class="rodape"><div class="faixa">
-<p><strong>{CONF['titulo']}</strong> · {CONF['subtitulo']}</p>
-<p>Instagram <a href="https://www.instagram.com/{CONF['instagram_autor']}/" rel="noopener" target="_blank">@{CONF['instagram_autor']}</a>
- e <a href="https://www.instagram.com/{CONF['instagram_empresa']}/" rel="noopener" target="_blank">@{CONF['instagram_empresa']}</a>
- · YouTube <a href="{CONF['youtube']}" rel="noopener" target="_blank">{CONF['youtube_nome']}</a> · <a href="/feed.xml">RSS</a></p>
+<div class="rodape-grade">
+<div>
+<p class="marca"><span class="selo" aria-hidden="true">§</span>{CONF['titulo']}</p>
+<p>{CONF['subtitulo']}</p>
+</div>
+<div>
+<h2>Temas</h2>
+<ul>{temas_rodape}</ul>
+</div>
+<div>
+<h2>Acompanhe</h2>
+<ul>
+<li><a href="https://www.instagram.com/{CONF['instagram_autor']}/" rel="noopener" target="_blank">Instagram @{CONF['instagram_autor']}</a></li>
+<li><a href="https://www.instagram.com/{CONF['instagram_empresa']}/" rel="noopener" target="_blank">Instagram @{CONF['instagram_empresa']}</a></li>
+<li><a href="{CONF['youtube']}" rel="noopener" target="_blank">YouTube {CONF['youtube_nome']}</a></li>
+<li><a href="/feed.xml">RSS</a></li>
+</ul>
+</div>
+</div>
 <p class="aviso">Conteúdo informativo. Não substitui parecer jurídico sobre o caso concreto. Confira sempre o texto da lei no Planalto.</p>
 </div></footer>
 </body>
@@ -152,16 +210,24 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
     return doc.replace('href="/', f'href="{BASE}/')
 
 
-def cartao(p):
-    secao = "artigos" if p["tipo"] == "artigo" else "noticias"
-    return (f'<article class="cartao"><p class="rotulo">{"Artigo" if p["tipo"] == "artigo" else "Notícia"}'
-            f' · {data_br(p["data"])}</p><h3><a href="/{secao}/{p["slug"]}/">{html.escape(p["titulo"])}</a></h3>'
-            f'<p>{html.escape(p["resumo"])}</p></article>')
+def cartao(p, nivel=3, destaque=False):
+    tema = f'<span>{html.escape(p["tags"][0])}</span>' if p["tags"] else ""
+    quem = f'<span class="para">{html.escape(para_quem(p))}</span>' if p.get("publico") else ""
+    return (f'<article class="item{" item-destaque" if destaque else ""}">'
+            f'<p class="item-meta"><span class="tipo">{nome_tipo(p)}</span>{tema}'
+            f'<time datetime="{p["data"]}">{data_br(p["data"])}</time></p>'
+            f'<h{nivel}><a href="/{secao(p)}/{p["slug"]}/">{html.escape(p["titulo"])}</a></h{nivel}>'
+            f'<p class="item-resumo">{html.escape(p["resumo"])}</p>'
+            f'<p class="item-pe">{quem}<span>{p.get("leitura", "5")} min de leitura</span></p></article>')
 
 
-def pagina_post(p):
-    secao = "artigos" if p["tipo"] == "artigo" else "noticias"
-    caminho = f"/{secao}/{p['slug']}/"
+def capa(titulo, linha_fina="", antes="", depois=""):
+    lf = f'<p class="linha-fina">{linha_fina}</p>' if linha_fina else ""
+    return (f'<header class="capa"><div class="faixa">{antes}<h1>{html.escape(titulo)}</h1>{lf}{depois}</div></header>')
+
+
+def pagina_post(p, posts):
+    caminho = f"/{secao(p)}/{p['slug']}/"
     ld = {"@context": "https://schema.org", "@type": "NewsArticle" if p["tipo"] == "noticia" else "Article",
           "headline": p["titulo"], "description": p["resumo"], "datePublished": p["data"],
           "dateModified": p.get("atualizado", p["data"]), "inLanguage": "pt-BR",
@@ -173,37 +239,53 @@ def pagina_post(p):
     head += f'\n<meta property="article:published_time" content="{p["data"]}">'
     toc = ""
     if len(p["toc"]) >= 3:
-        toc = '<nav class="indice"><p>Neste texto</p><ol>' + "".join(
+        toc = '<nav class="indice" aria-label="Neste texto"><p>Neste texto</p><ol>' + "".join(
             f'<li><a href="#{i}">{inline(t)}</a></li>' for i, t in p["toc"]) + "</ol></nav>"
-    publico = f'<span class="publico">{html.escape(p["publico"])}</span>' if p.get("publico") else ""
-    atual = f' · atualizado em {data_br(p["atualizado"])}' if p.get("atualizado") else ""
+    trilho = f'<p class="trilho"><a href="/{secao(p)}/">{nome_tipo(p)}</a>' + "".join(
+        f'<a href="/temas/{slugify(t)}/">{html.escape(t)}</a>' for t in p["tags"]) + "</p>"
+    atual = f'<span>Atualizado em {data_br(p["atualizado"])}</span>' if p.get("atualizado") else ""
+    quem = f'<span class="para">{html.escape(para_quem(p))}</span>' if p.get("publico") else ""
+    meta = (f'<p class="meta"><span>Por {CONF["autor"]}</span><time datetime="{p["data"]}">{data_br(p["data"])}</time>'
+            f'{atual}<span>{p.get("leitura", "5")} min de leitura</span>{quem}</p>')
     video = ""
     if p.get("video"):
-        video = (f'<aside class="chamada"><p><strong>Em vídeo:</strong> {html.escape(p["video_titulo"])}</p>'
-                 f'<a class="botao" href="{p["video"]}" rel="noopener" target="_blank">Assistir no YouTube</a></aside>')
+        video = (f'<aside class="chamada"><div><h2>Em vídeo</h2><p>{html.escape(p["video_titulo"])}</p></div>'
+                 f'<p class="botoes"><a class="botao" href="{p["video"]}" rel="noopener" target="_blank">Assistir no YouTube</a></p></aside>')
+    # perfil certo para cada público: fornecedores -> empresa; órgãos -> autor; os dois -> ambos
+    perfis = []
+    if serve(p, "orgaos") or not serve(p, "fornecedores"): perfis.append(CONF["instagram_autor"])
+    if serve(p, "fornecedores"): perfis.append(CONF["instagram_empresa"])
+    botoes = "".join(f'<a class="botao" href="https://www.instagram.com/{u}/" rel="noopener" target="_blank">Seguir @{u}</a>'
+                     for u in perfis)
+    outros = [o for o in posts if o is not p]
+    rel = [o for o in outros if set(o["tags"]) & set(p["tags"])]
+    rel = (rel + [o for o in outros if o not in rel])[:3]
+    relacionados = (f'<section class="relacionados"><h2>Continue lendo</h2><div class="lista lista-3">'
+                    f'{"".join(cartao(o) for o in rel)}</div></section>') if rel else ""
     corpo = f"""<article class="post">
-<header class="post-topo">
-<p class="rotulo">{"Artigo" if p["tipo"] == "artigo" else "Notícia"} {publico}</p>
-<h1>{html.escape(p["titulo"])}</h1>
-<p class="linha-fina">{html.escape(p["resumo"])}</p>
-<p class="meta">Por {CONF['autor']} · {data_br(p["data"])}{atual} · {p.get("leitura", "5")} min de leitura</p>
-</header>
+{capa(p["titulo"], html.escape(p["resumo"]), trilho, meta)}
+<div class="faixa leitura{"" if toc else " leitura-simples"}">
 {toc}
 <div class="texto">
 {p["corpo"]}
 </div>
+</div>
+<div class="faixa pos">
 {video}
 <aside class="chamada">
-<p><strong>Quer receber o próximo texto?</strong> Siga <a href="https://www.instagram.com/{CONF['instagram_autor']}/" rel="noopener" target="_blank">@{CONF['instagram_autor']}</a> no Instagram ou assine o <a href="/feed.xml">RSS</a>.</p>
+<div><h2>Quer receber o próximo texto?</h2>
+<p>Siga no Instagram ou assine o <a href="/feed.xml">RSS</a>.</p></div>
+<p class="botoes">{botoes}</p>
 </aside>
+{relacionados}
+</div>
 </article>"""
     return caminho, pagina(p["titulo"], p["resumo"], caminho, corpo, head, "article")
 
 
 def main():
     if SAIDA.exists(): shutil.rmtree(SAIDA)
-    SAIDA.mkdir()
-    shutil.copy(RAIZ / "tema" / "estilo.css", SAIDA / "estilo.css")
+    shutil.copytree(RAIZ / "tema", SAIDA)  # estilo.css, fontes/, favicon.svg, og.png
     posts = []
     for pasta, tipo in [("artigos", "artigo"), ("noticias", "noticia")]:
         for f in sorted((RAIZ / "conteudo" / pasta).glob("*.md")):
@@ -219,45 +301,55 @@ def main():
         destino.write_text(conteudo, encoding="utf-8")
 
     for p in posts:
-        c, h = pagina_post(p); grava(c, h); urls.append(c)
+        c, h = pagina_post(p, posts); grava(c, h); urls.append(c)
 
     artigos = [p for p in posts if p["tipo"] == "artigo"]
     noticias = [p for p in posts if p["tipo"] == "noticia"]
-    trilhas = "".join(f'<a class="trilha" href="/artigos/#{slugify(t)}"><strong>{t}</strong><span>{d}</span></a>'
-                      for t, d in CONF["trilhas"])
+
+    def grade(itens, vazio="Primeiros textos em breve."):
+        return (f'<div class="lista">{"".join(cartao(p) for p in itens)}</div>' if itens
+                else f'<p class="vazio">{vazio}</p>')
+
+    portas = "".join(
+        f'<a class="porta" href="{h}"><strong>{rot}</strong><span>{d}</span>'
+        f'<em>{conta(len([p for p in posts if serve(p, k)]))}</em></a>' for k, _, h, rot, d in PUBLICOS)
+    trilhas = "".join(
+        f'<a class="trilha" href="/temas/{s}/"><strong>{t}</strong><span>{d}</span>'
+        f'<em>{conta(len([p for p in posts if t in p["tags"]]))}</em></a>' for t, d, s in TEMAS)
+    recentes = ""
+    if posts:
+        recentes = (f'<section class="faixa bloco"><h2 class="titulo-bloco">Mais recentes</h2>'
+                    f'{cartao(posts[0], destaque=True)}'
+                    f'<div class="lista lista-3">{"".join(cartao(p) for p in posts[1:7])}</div></section>')
     home = f"""<section class="heroi"><div class="faixa">
-<p class="rotulo">Contratações públicas, sem enrolação</p>
+<span class="paragrafo" aria-hidden="true">§</span>
 <h1>{CONF['chamada']}</h1>
 <p class="linha-fina">{CONF['descricao']}</p>
-<div class="trilhas">{trilhas}</div>
+<div class="portas">{portas}</div>
 </div></section>
-<section class="faixa bloco"><h2>Mais recentes</h2><div class="grade">{"".join(cartao(p) for p in posts[:6])}</div></section>"""
+{recentes}
+<section class="faixa bloco"><h2 class="titulo-bloco">Temas</h2><div class="trilhas">{trilhas}</div></section>"""
     grava("/", pagina(CONF["titulo"], CONF["descricao"], "/", home))
 
-    def lista(titulo, desc, caminho, itens, agrupar=False):
-        if agrupar:
-            blocos = ""
-            for t, _ in CONF["trilhas"]:
-                sel = [p for p in itens if t in p["tags"]]
-                conteudo_t = f'<div class="grade">{"".join(cartao(p) for p in sel)}</div>' if sel else "<p>Primeiros textos em breve.</p>"
-                blocos += f'<h2 id="{slugify(t)}">{t}</h2>{conteudo_t}'
-            corpo_l = blocos
-        else:
-            corpo_l = f'<div class="grade">{"".join(cartao(p) for p in itens)}</div>' if itens else "<p>Em breve.</p>"
-        grava(caminho, pagina(titulo, desc, caminho,
-              f'<section class="faixa bloco"><h1>{titulo}</h1><p class="linha-fina">{desc}</p>{corpo_l}</section>'))
+    def lista(titulo, desc, caminho, miolo):
+        grava(caminho, pagina(titulo, desc, caminho, capa(titulo, desc) + f'<section class="faixa bloco">{miolo}</section>'))
         urls.append(caminho)
 
-    lista("Artigos", "Guias práticos sobre licitações, contratos, PPPs, concessões e leilões da B3.",
-          "/artigos/", artigos, agrupar=True)
+    blocos = "".join(f'<h2 class="titulo-bloco" id="{s}">{t}</h2>{grade([p for p in artigos if t in p["tags"]])}'
+                     for t, _, s in TEMAS)
+    lista("Artigos", "Guias práticos sobre licitações, contratos, PPPs, concessões e leilões da B3.", "/artigos/", blocos)
     lista("Notícias", "Decretos, valores, normas e decisões que mudam a rotina das licitações, com a fonte oficial.",
-          "/noticias/", noticias)
+          "/noticias/", grade(noticias, "Em breve."))
+    for t, d, s in TEMAS:
+        lista(t, d, f"/temas/{s}/", grade([p for p in posts if t in p["tags"]]))
+    for k, rot, h, _, d in PUBLICOS:
+        lista(rot, d, h, grade([p for p in posts if serve(p, k)]))
 
     for f in sorted((RAIZ / "conteudo" / "paginas").glob("*.md")):
         p = le_post(f); c = f"/{p['slug']}/"
         grava(c, pagina(p["titulo"], p["resumo"], c,
-              f'<article class="post"><header class="post-topo"><h1>{html.escape(p["titulo"])}</h1></header>'
-              f'<div class="texto">{p["corpo"]}</div></article>'))
+              f'<article class="post">{capa(p["titulo"], html.escape(p["resumo"]))}'
+              f'<div class="faixa leitura leitura-simples"><div class="texto">{p["corpo"]}</div></div></article>'))
         urls.append(c)
 
     base = CONF["url"].rstrip("/")
@@ -269,8 +361,8 @@ def main():
     (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     itens = "".join(
         f"<item><title>{html.escape(p['titulo'])}</title>"
-        f"<link>{base}/{'artigos' if p['tipo'] == 'artigo' else 'noticias'}/{p['slug']}/</link>"
-        f"<guid>{base}/{'artigos' if p['tipo'] == 'artigo' else 'noticias'}/{p['slug']}/</guid>"
+        f"<link>{base}/{secao(p)}/{p['slug']}/</link>"
+        f"<guid>{base}/{secao(p)}/{p['slug']}/</guid>"
         f"<pubDate>{date.fromisoformat(p['data']).strftime('%a, %d %b %Y')} 09:00:00 -0300</pubDate>"
         f"<description>{html.escape(p['resumo'])}</description></item>\n" for p in posts)
     (SAIDA / "feed.xml").write_text(
@@ -278,7 +370,9 @@ def main():
         f"<link>{base}/</link><description>{html.escape(CONF['descricao'])}</description><language>pt-br</language>\n"
         f"{itens}</channel></rss>\n", encoding="utf-8")
     (SAIDA / "404.html").write_text(pagina("Página não encontrada", CONF["descricao"], "/404.html",
-        '<section class="faixa bloco"><h1>Página não encontrada</h1><p><a href="/">Voltar ao início</a></p></section>'),
+        capa("Página não encontrada", "O endereço mudou ou nunca existiu.")
+        + '<section class="faixa bloco"><p class="vazio"><a href="/">Voltar ao início</a> ou veja os '
+          '<a href="/artigos/">artigos</a> e as <a href="/noticias/">notícias</a>.</p></section>'),
         encoding="utf-8")
     print(f"OK: {len(posts)} posts, {len(urls)} páginas em {SAIDA}")
 
