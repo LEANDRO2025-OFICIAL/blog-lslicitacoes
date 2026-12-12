@@ -30,6 +30,6 @@ No critério de menor tarifa com curva de aporte, os licitantes disputam o maior
 
 Para empresas de engenharia, pavimentação, sinalização e fornecimento de materiais, R$ 14,3 bilhões em obras ao longo do contrato significam anos de contratações pelo futuro concessionário. Para o gestor público, o projeto mostra como a modelagem da concessão distribui o investimento ao longo de três décadas.
 
-Em dezembro, a B3 também recebeu o leilão da Rota do Pequi, no dia 11. O da Rota Agro Central, previsto para o dia 17, foi suspenso pela ANTT em 10 de dezembro. Vamos atualizar esta notícia com o resultado do leilão.
+Em dezembro, a B3 também recebeu o leilão da Rota do Pequi, no dia 11, vencido pela Lucena Infraestrutura com deságio de 12,60%. O da Rota Agro Central, previsto para o dia 17, foi suspenso pela ANTT em 10 de dezembro. Vamos atualizar esta notícia com o resultado do leilão.
 
 Fonte: [ANTT, página do projeto BR-116/324/BA](https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116-324-BA).
