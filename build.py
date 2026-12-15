@@ -4,7 +4,7 @@
 Uso:  python build.py            -> gera em ./site
       python build.py --serve    -> gera e abre http://localhost:8000
 """
-import html, json, re, shutil, sys
+import html, json, math, re, shutil, sys
 from datetime import date
 from pathlib import Path
 
@@ -40,7 +40,13 @@ def slugify(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 
-def markdown(md):
+def texto_plano(fragmento):
+    return html.unescape(re.sub(r"<[^>]*>", "", fragmento)).strip()
+
+
+def markdown(md, ids=None):
+    if ids is None:
+        ids = {"conteudo"}
     out, para, lista, tipo, quote, toc = [], [], [], None, [], []
 
     def fecha():
@@ -50,7 +56,10 @@ def markdown(md):
         if lista:
             out.append(f"<{tipo}>" + "".join(f"<li>{inline(i)}</li>" for i in lista) + f"</{tipo}>"); lista = []
         if quote:
-            out.append("<blockquote>" + markdown(chr(10).join(quote))[0] + "</blockquote>"); quote = []
+            trecho, titulos = markdown("\n".join(quote), ids)
+            toc.extend(titulos)
+            out.append(f"<blockquote>{trecho}</blockquote>")
+            quote = []
 
     tabela = []
 
@@ -59,7 +68,7 @@ def markdown(md):
         linhas = [[c.strip() for c in l.strip("|").split("|")] for l in tabela
                   if not re.match(r"^\|[\s:|-]+\|$", l)]
         cab, *resto = linhas
-        out.append('<div class="rolagem"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in cab)
+        out.append('<div class="rolagem" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in cab)
                    + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r)
                    + "</tr>" for r in resto) + "</tbody></table></div>")
         tabela = []
@@ -77,9 +86,21 @@ def markdown(md):
             fecha()
         m = re.match(r"(#{2,4})\s+(.*)", s)
         if m:
-            fecha(); n = len(m.group(1)); txt = m.group(2); ident = slugify(txt)
-            if n == 2: toc.append((ident, txt))
-            out.append(f'<h{n} id="{ident}">{inline(txt)}</h{n}>'); continue
+            fecha()
+            n = len(m.group(1))
+            titulo = inline(m.group(2))
+            texto = texto_plano(titulo)
+            raiz = slugify(texto) or "secao"
+            ident = raiz
+            sufixo = 2
+            while ident in ids:
+                ident = f"{raiz}-{sufixo}"
+                sufixo += 1
+            ids.add(ident)
+            if n in (2, 3):
+                toc.append((n, ident, texto))
+            out.append(f'<h{n} id="{ident}">{titulo}</h{n}>')
+            continue
         m = re.match(r"\s*(?:[-*]|(\d+)\.)\s+(.*)", s)
         if m:
             t = "ol" if m.group(1) else "ul"
@@ -101,6 +122,10 @@ def le_post(p):
     m = re.match(r"---\n(.*?)\n---\n(.*)", txt, re.S)
     meta = dict(re.findall(r"^(\w+):\s*(.*)$", m.group(1), re.M))
     meta["corpo"], meta["toc"] = markdown(m.group(2))
+    if not meta.get("leitura"):
+        corpo = re.sub(r"</(li|td|th)>", " ", meta["corpo"])
+        palavras = len(texto_plano(corpo).split())
+        meta["leitura"] = max(1, math.ceil(palavras / 200))
     meta["slug"] = p.stem
     meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
     return meta
@@ -108,14 +133,10 @@ def le_post(p):
 
 # ---------- Layout ----------
 TEMAS = [(t, d, slugify(t)) for t, d in CONF["trilhas"]]
-PUBLICOS = [("orgaos", "Para órgãos públicos", "/para-orgaos-publicos/", "Sou de órgão público",
+PUBLICOS = [("orgaos", "Para órgãos públicos", "/para-orgaos-publicos/",
              "Planejamento, pesquisa de preços, edital e fiscalização."),
-            ("fornecedores", "Para fornecedores", "/para-fornecedores/", "Sou fornecedor",
+            ("fornecedores", "Para fornecedores", "/para-fornecedores/",
              "Prazos, impugnação, recursos e oportunidades de negócio.")]
-
-
-def tem(arquivo):
-    return (RAIZ / "tema" / arquivo).exists()
 
 
 def secao(p):
@@ -148,8 +169,10 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
     def elo(n, h):
         aqui = ' aria-current="page"' if caminho.startswith(h) else ""
         return f'<a href="{h}"{aqui}>{n}</a>'
-    nav = "".join(elo(n, h) for n, h in [("Artigos", "/artigos/"), ("Notícias", "/noticias/"), ("Sobre", "/sobre/")])
-    temas = "".join(elo(n, f"/temas/{s}/") for n, _, s in TEMAS)
+    secoes = [("Artigos", "/artigos/"), ("Notícias", "/noticias/"),
+              ("Temas", "/#temas"), ("Sobre", "/sobre/")]
+    nav = "".join(elo(n, h) for n, h in secoes)
+    publicos = "".join(elo(n, h) for _, n, h, _ in PUBLICOS)
     temas_rodape = "".join(f'<li><a href="/temas/{s}/">{n}</a></li>' for n, _, s in TEMAS)
     doc = f"""<!doctype html>
 <html lang="pt-BR">
@@ -158,7 +181,8 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(t)}</title>
 <meta name="description" content="{html.escape(descricao)}">
-<meta name="theme-color" content="#0B1F3A">
+<meta name="theme-color" content="#0b203b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{tipo}">
 <meta property="og:title" content="{html.escape(titulo)}">
@@ -171,17 +195,19 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{CONF['titulo']}" href="/feed.xml">
 <link rel="preload" href="/fontes/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fontes/plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilo.css">
+<script src="/leitura.js" defer></script>
 {extra_head}
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
 <div class="faixa topo-linha">
-<a class="marca" href="/"><span class="selo" aria-hidden="true">§</span>{CONF['titulo']}</a>
+<a class="marca" href="/">{CONF['titulo']}</a>
 <nav class="nav" aria-label="Seções">{nav}</nav>
+<nav class="publicos" aria-label="Públicos">{publicos}</nav>
 </div>
-<nav class="temas-nav" aria-label="Temas"><div class="faixa">{temas}</div></nav>
 </header>
 <main id="conteudo">
 {corpo}
@@ -189,8 +215,10 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
 <footer class="rodape"><div class="faixa">
 <div class="rodape-grade">
 <div>
-<p class="marca"><span class="selo" aria-hidden="true">§</span>{CONF['titulo']}</p>
+<p class="marca">{CONF['titulo']}</p>
 <p>{CONF['subtitulo']}</p>
+<ul>{''.join(f'<li><a href="{h}">{n}</a></li>' for _, n, h, _ in PUBLICOS)}
+<li><a href="/privacidade/">Privacidade</a></li></ul>
 </div>
 <div>
 <h2>Temas</h2>
@@ -214,46 +242,81 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
     return doc.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
 
 
-def cartao(p, nivel=3, destaque=False):
+def destaque(p):
+    titulo = html.escape(p["titulo"])
+    titulo = re.sub(r"^([^:]{1,22}:) ", r"<em>\1</em> ", titulo)
+    link = f"/{secao(p)}/{p['slug']}/"
+    return f"""<section class="destaque">
+<div class="faixa abertura">
+<div class="entrada">
+<p class="rubrica">{nome_tipo(p)} em destaque</p>
+<h1><a href="{link}">{titulo}</a></h1>
+<p class="resumo">{html.escape(p["resumo"])}</p>
+<div class="acao">
+<a class="botao seta" href="{link}">Ler {nome_tipo(p).lower()}</a>
+<div class="dados"><time datetime="{p["data"]}">{data_br(p["data"])}</time>
+<span>{p["leitura"]} min de leitura</span></div>
+</div>
+</div>
+<img src="/gravura.svg" alt="" width="580" height="580" class="gravura">
+</div></section>"""
+
+
+def cartao(p, nivel=3):
+    data = date.fromisoformat(p["data"])
     tema = f'<span>{html.escape(p["tags"][0])}</span>' if p["tags"] else ""
-    quem = f'<span class="para">{html.escape(para_quem(p))}</span>' if p.get("publico") else ""
-    return (f'<article class="item{" item-destaque" if destaque else ""}">'
-            f'<p class="item-meta"><span class="tipo">{nome_tipo(p)}</span>{tema}'
-            f'<time datetime="{p["data"]}">{data_br(p["data"])}</time></p>'
-            f'<h{nivel}><a href="/{secao(p)}/{p["slug"]}/">{html.escape(p["titulo"])}</a></h{nivel}>'
-            f'<p class="item-resumo">{html.escape(p["resumo"])}</p>'
-            f'<p class="item-pe">{quem}<span>{p.get("leitura", "5")} min de leitura</span></p></article>')
+    return f"""<article class="item">
+<time datetime="{p["data"]}"><b>{data.day:02}</b> {MESES[data.month-1][:3]} {data.year}</time>
+<div>
+<p class="dados"><strong>{nome_tipo(p)}</strong>{tema}<span>{p["leitura"]} min de leitura</span></p>
+<h{nivel}><a class="seta" href="/{secao(p)}/{p["slug"]}/">{html.escape(p["titulo"])}</a></h{nivel}>
+<p class="resumo">{html.escape(p["resumo"])}</p>
+</div>
+</article>"""
+
+
+# Apresentação literal de LS-AGI-BRASIL/index.html, #fundador (4096818).
+APRESENTACAO = (
+    "A LS AGI Brasil foi fundada por Leandro Santos, especialista em contratação pública, com nove "
+    "anos de atuação na área. Ele conduziu e instruiu processos licitatórios de grande porte do lado "
+    "da administração e acompanha empresas na disputa e na execução de contratos. Os produtos nascem "
+    "dessa prática: cada função responde a um problema que apareceu em processo real."
+)
+
+
+def perfil():
+    return f"""<div class="perfil faixa">
+<img src="/img/fundador-400.webp"
+     srcset="{BASE}/img/fundador-400.webp 400w, {BASE}/img/fundador-800.webp 800w"
+     sizes="(min-width: 48rem) 240px, 160px" width="400" height="600"
+     loading="lazy" decoding="async" alt="Leandro Santos, fundador da LS AGI Brasil">
+<div><h2>{CONF["autor"]}</h2><p>{APRESENTACAO}</p></div>
+</div>"""
 
 
 def capa(titulo, linha_fina="", antes="", depois=""):
     lf = f'<p class="linha-fina">{linha_fina}</p>' if linha_fina else ""
-    return (f'<header class="capa"><div class="faixa">{antes}<h1>{html.escape(titulo)}</h1>{lf}{depois}</div></header>')
+    return (f'<header class="capa"><div class="faixa entrada">{antes}<h1>{html.escape(titulo)}</h1>{lf}{depois}</div></header>')
 
 
 def pagina_post(p, posts):
     caminho = f"/{secao(p)}/{p['slug']}/"
-    ld = {"@context": "https://schema.org", "@type": "NewsArticle" if p["tipo"] == "noticia" else "Article",
-          "headline": p["titulo"], "description": p["resumo"], "datePublished": p["data"],
-          "dateModified": p.get("atualizado", p["data"]), "inLanguage": "pt-BR",
-          "author": {"@type": "Person", "name": CONF["autor"],
-                     "image": CONF["url"].rstrip("/") + "/leandro-santos-retrato.webp",
-                     "url": f"https://www.instagram.com/{CONF['instagram_autor']}/"},
-          "publisher": {"@type": "Organization", "name": CONF["empresa"]},
-          "mainEntityOfPage": CONF["url"].rstrip("/") + caminho}
-    head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-    head += f'\n<meta property="article:published_time" content="{p["data"]}">'
+    esquema = "NewsArticle" if p["tipo"] == "noticia" else "Article"
+    head = f'<meta property="article:published_time" content="{p["data"]}">'
     toc = ""
-    if len(p["toc"]) >= 3:
-        toc = '<nav class="indice" aria-label="Neste texto"><p>Neste texto</p><ol>' + "".join(
-            f'<li><a href="#{i}">{inline(t)}</a></li>' for i, t in p["toc"]) + "</ol></nav>"
+    if p["toc"]:
+        links = "".join(
+            f'<li class="nivel-{n}"><a href="#{ident}">{html.escape(t)}</a></li>'
+            for n, ident, t in p["toc"])
+        toc = (f'<nav class="indice" aria-label="Índice do texto"><details open>'
+               f'<summary>Índice do texto</summary><ol>{links}</ol></details></nav>')
     trilho = f'<p class="trilho"><a href="/{secao(p)}/">{nome_tipo(p)}</a>' + "".join(
         f'<a href="/temas/{slugify(t)}/">{html.escape(t)}</a>' for t in p["tags"]) + "</p>"
     atual = f'<span>Atualizado em {data_br(p["atualizado"])}</span>' if p.get("atualizado") else ""
     quem = f'<span class="para">{html.escape(para_quem(p))}</span>' if p.get("publico") else ""
-    avatar = ('<img class="avatar" src="/leandro-santos-avatar.webp" alt="" width="36" height="36">'
-              if tem("leandro-santos-avatar.webp") else "")
-    meta = (f'<p class="meta"><span class="autor">{avatar}Por <a href="/sobre/">{CONF["autor"]}</a></span><time datetime="{p["data"]}">{data_br(p["data"])}</time>'
-            f'{atual}<span>{p.get("leitura", "5")} min de leitura</span>{quem}</p>')
+    meta = (f'<p class="dados"><span>Por <a href="/sobre/">{CONF["autor"]}</a></span>'
+            f'<time datetime="{p["data"]}">{data_br(p["data"])}</time>'
+            f'{atual}<span>{p["leitura"]} min de leitura</span>{quem}</p>')
     video = ""
     if p.get("video"):
         video = (f'<aside class="chamada"><div><h2>Em vídeo</h2><p>{html.escape(p["video_titulo"])}</p></div>'
@@ -267,16 +330,33 @@ def pagina_post(p, posts):
     outros = [o for o in posts if o is not p]
     rel = [o for o in outros if set(o["tags"]) & set(p["tags"])]
     rel = (rel + [o for o in outros if o not in rel])[:3]
-    relacionados = (f'<section class="relacionados"><h2>Continue lendo</h2><div class="lista lista-3">'
+    relacionados = (f'<section class="relacionados"><h2>Continue lendo</h2><div class="lista">'
                     f'{"".join(cartao(o) for o in rel)}</div></section>') if rel else ""
-    corpo = f"""<article class="post">
+    base = CONF["url"].rstrip("/")
+    corpo = f"""<article class="post" itemscope itemtype="https://schema.org/{esquema}">
+<meta itemprop="headline" content="{html.escape(p["titulo"])}">
+<meta itemprop="description" content="{html.escape(p["resumo"])}">
+<meta itemprop="datePublished" content="{p["data"]}">
+<meta itemprop="dateModified" content="{p.get("atualizado", p["data"])}">
+<meta itemprop="inLanguage" content="pt-BR">
+<link itemprop="mainEntityOfPage" href="{base}{caminho}">
+<span itemprop="author" itemscope itemtype="https://schema.org/Person">
+<meta itemprop="name" content="{CONF["autor"]}">
+<link itemprop="image" href="{base}/img/fundador-800.webp">
+<link itemprop="url" href="{base}/sobre/">
+</span>
+<span itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+<meta itemprop="name" content="{CONF["empresa"]}">
+</span>
 {capa(p["titulo"], html.escape(p["resumo"]), trilho, meta)}
 <div class="faixa leitura{"" if toc else " leitura-simples"}">
 {toc}
-<div class="texto">
+<div class="texto" itemprop="articleBody">
 {p["corpo"]}
 </div>
 </div>
+<footer>{perfil()}</footer>
+</article>
 <div class="faixa pos">
 {video}
 <aside class="chamada">
@@ -285,8 +365,7 @@ def pagina_post(p, posts):
 <p class="botoes">{botoes}</p>
 </aside>
 {relacionados}
-</div>
-</article>"""
+</div>"""
     return caminho, pagina(p["titulo"], p["resumo"], caminho, corpo, head, "article")
 
 
@@ -313,57 +392,42 @@ def main():
     artigos = [p for p in posts if p["tipo"] == "artigo"]
     noticias = [p for p in posts if p["tipo"] == "noticia"]
 
-    def grade(itens, vazio="Primeiros textos em breve."):
-        return (f'<div class="lista">{"".join(cartao(p) for p in itens)}</div>' if itens
-                else f'<p class="vazio">{vazio}</p>')
+    def grade(itens, nivel=2):
+        return (f'<div class="lista">{"".join(cartao(p, nivel) for p in itens)}</div>' if itens
+                else '<p class="vazio">Primeiros textos em breve.</p>')
 
-    portas = "".join(
-        f'<a class="porta" href="{h}"><strong>{rot}</strong><span>{d}</span>'
-        f'<em>{conta(len([p for p in posts if serve(p, k)]))}</em></a>' for k, _, h, rot, d in PUBLICOS)
     trilhas = "".join(
         f'<a class="trilha" href="/temas/{s}/"><strong>{t}</strong><span>{d}</span>'
         f'<em>{conta(len([p for p in posts if t in p["tags"]]))}</em></a>' for t, d, s in TEMAS)
-    recentes = ""
-    if posts:
-        recentes = (f'<section class="faixa bloco"><h2 class="titulo-bloco">Mais recentes</h2>'
-                    f'{cartao(posts[0], destaque=True)}'
-                    f'<div class="lista lista-3">{"".join(cartao(p) for p in posts[1:7])}</div></section>')
-    figura = '<span class="paragrafo" aria-hidden="true">§</span>'
-    if tem("leandro-santos-capa.webp"):
-        figura = (f'<figure class="heroi-foto"><img src="/leandro-santos-capa.webp" alt="{CONF["autor"]}" '
-                  f'width="899" height="1270" fetchpriority="high"><figcaption>{CONF["autor"]}, autor do blog</figcaption></figure>')
-    home = f"""<section class="heroi{' heroi-com-foto' if tem("leandro-santos-capa.webp") else ''}">{figura}<div class="faixa">
-<h1>{CONF['chamada']}</h1>
-<p class="linha-fina">{CONF['descricao']}</p>
-<div class="portas">{portas}</div>
-</div></section>
-{recentes}
-<section class="faixa bloco"><h2 class="titulo-bloco">Temas</h2><div class="trilhas">{trilhas}</div></section>"""
+    principal = next(iter(artigos or noticias), None)
+    recentes = [p for p in posts if p is not principal][:6]
+    home = destaque(principal) if principal else capa(CONF["chamada"])
+    if recentes:
+        home += (f'<section class="faixa bloco entrada"><h2 class="titulo-bloco">Últimas publicações</h2>'
+                 f'{grade(recentes, 3)}</section>')
+    home += (f'<section class="faixa bloco"><h2 class="titulo-bloco" id="temas">Temas</h2>'
+             f'<div class="trilhas">{trilhas}</div></section>')
     grava("/", pagina(CONF["titulo"], CONF["descricao"], "/", home))
 
     def lista(titulo, desc, caminho, miolo):
         grava(caminho, pagina(titulo, desc, caminho, capa(titulo, desc) + f'<section class="faixa bloco">{miolo}</section>'))
         urls.append(caminho)
 
-    blocos = "".join(f'<h2 class="titulo-bloco" id="{s}">{t}</h2>{grade([p for p in artigos if t in p["tags"]])}'
-                     for t, _, s in TEMAS)
-    lista("Artigos", "Guias práticos sobre licitações, contratos, PPPs, concessões e leilões da B3.", "/artigos/", blocos)
+    lista("Artigos", "Guias práticos sobre licitações, contratos, PPPs, concessões e leilões da B3.",
+          "/artigos/", grade(artigos))
     lista("Notícias", "Decretos, valores, normas e decisões que mudam a rotina das licitações, com a fonte oficial.",
-          "/noticias/", grade(noticias, "Em breve."))
+          "/noticias/", grade(noticias))
     for t, d, s in TEMAS:
         lista(t, d, f"/temas/{s}/", grade([p for p in posts if t in p["tags"]]))
-    for k, rot, h, _, d in PUBLICOS:
+    for k, rot, h, d in PUBLICOS:
         lista(rot, d, h, grade([p for p in posts if serve(p, k)]))
 
     for f in sorted((RAIZ / "conteudo" / "paginas").glob("*.md")):
         p = le_post(f); c = f"/{p['slug']}/"
-        retrato = ""
-        if p["slug"] == "sobre" and tem("leandro-santos-retrato.webp"):
-            retrato = (f'<figure class="retrato"><img src="/leandro-santos-retrato.webp" alt="{CONF["autor"]}" '
-                       f'width="640" height="800"><figcaption>{CONF["autor"]}</figcaption></figure>')
+        autor = perfil() if p["slug"] == "sobre" else ""
         grava(c, pagina(p["titulo"], p["resumo"], c,
-              f'<article class="post">{capa(p["titulo"], html.escape(p["resumo"]))}'
-              f'<div class="faixa leitura leitura-simples{" com-retrato" if retrato else ""}">{retrato}'
+              f'<article>{capa(p["titulo"], html.escape(p["resumo"]))}{autor}'
+              f'<div class="faixa leitura leitura-simples">'
               f'<div class="texto">{p["corpo"]}</div></div></article>'))
         urls.append(c)
 

@@ -1,0 +1,57 @@
+"""Verificações do tema com a biblioteca padrão. Execute python3 -m unittest."""
+
+import re
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import build
+
+
+class Tema(unittest.TestCase):
+    def test_indice(self):
+        corpo, indice = build.markdown(
+            "## **Critérios**\n### Preço\n### Preço\n#### Detalhe\n## Conteúdo"
+        )
+        self.assertEqual(indice, [
+            (2, "criterios", "Critérios"),
+            (3, "preco", "Preço"),
+            (3, "preco-2", "Preço"),
+            (2, "conteudo-2", "Conteúdo"),
+        ])
+        for _, ident, _ in indice:
+            self.assertEqual(corpo.count(f'id="{ident}"'), 1)
+
+    def test_estimativa_sem_metadado(self):
+        with TemporaryDirectory() as pasta:
+            arquivo = Path(pasta) / "exemplo.md"
+            arquivo.write_text("---\ntitulo: Teste\n---\n" + "texto " * 201, encoding="utf-8")
+            self.assertEqual(build.le_post(arquivo)["leitura"], 2)
+
+    def test_site(self):
+        with TemporaryDirectory() as pasta:
+            site = Path(pasta) / "site"
+            with patch.object(build, "SAIDA", site):
+                build.main()
+            home = (site / "index.html").read_text(encoding="utf-8")
+            artigos = (site / "artigos/index.html").read_text(encoding="utf-8")
+            primeiro = re.search(r'<h2><a class="seta" href="([^"]+)"', artigos)
+            if primeiro:
+                self.assertIn(f'<h1><a href="{primeiro[1]}">', home)
+            for arquivo in site.rglob("*.html"):
+                with self.subTest(arquivo=arquivo.relative_to(site)):
+                    doc = arquivo.read_text(encoding="utf-8")
+                    self.assertNotRegex(doc, r'(?i)<style\b|\s(?:style|onclick)=')
+                    scripts = re.findall(r"<script.*?</script>", doc, re.S | re.I)
+                    self.assertEqual(scripts, [f'<script src="{build.BASE}/leitura.js" defer></script>'])
+                    ids = re.findall(r' id="([^"]+)"', doc)
+                    self.assertEqual(len(ids), len(set(ids)))
+                    for destino in re.findall(r'href="#([^"]+)"', doc):
+                        self.assertIn(destino, ids)
+                    if 'class="post"' in doc or arquivo.parent.name == "sobre":
+                        self.assertIn(build.APRESENTACAO, doc)
+                        for largura in (400, 800):
+                            foto = f"img/fundador-{largura}.webp"
+                            self.assertTrue((site / foto).is_file())
+                            self.assertIn(f"{build.BASE}/{foto} {largura}w", doc)
