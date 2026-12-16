@@ -392,3 +392,8 @@ th { background: var(--marinho); color: #fffaf0; font-weight: 600; }
     from { opacity: .3; transform: translateY(.6rem); }
   }
 }
+
+/* Imagens nas matérias (ex.: slides do carrossel) */
+.texto .imagem { margin-inline: 0; }
+.texto .imagem img { display: block; width: 100%; max-width: 540px; height: auto; border-radius: 6px; box-shadow: 0 1px 3px rgba(11, 32, 59, .18); }
+.texto .imagem figcaption { margin-top: .5em; font-family: var(--sans); font-size: .85em; color: var(--secundaria); }

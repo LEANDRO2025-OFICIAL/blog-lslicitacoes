@@ -101,6 +101,13 @@ def markdown(md, ids=None):
                 toc.append((n, ident, texto))
             out.append(f'<h{n} id="{ident}">{titulo}</h{n}>')
             continue
+        m = re.match(r"!\[([^\]]*)\]\((/[^)\s]+)\)$", s.strip())
+        if m:
+            fecha()
+            alt = html.escape(m.group(1))
+            out.append(f'<figure class="imagem"><img src="{html.escape(m.group(2))}" alt="{alt}" loading="lazy" decoding="async">'
+                       + (f"<figcaption>{alt}</figcaption>" if alt else "") + "</figure>")
+            continue
         m = re.match(r"\s*(?:[-*]|(\d+)\.)\s+(.*)", s)
         if m:
             t = "ol" if m.group(1) else "ul"

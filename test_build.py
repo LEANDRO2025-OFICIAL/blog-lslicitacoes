@@ -23,6 +23,12 @@ class Tema(unittest.TestCase):
         for _, ident, _ in indice:
             self.assertEqual(corpo.count(f'id="{ident}"'), 1)
 
+    def test_imagem(self):
+        corpo, _ = build.markdown("![Capa do carrossel](/img/posts/x/01.jpg)")
+        self.assertIn('<figure class="imagem"><img src="/img/posts/x/01.jpg" alt="Capa do carrossel" loading="lazy"', corpo)
+        self.assertIn("<figcaption>Capa do carrossel</figcaption>", corpo)
+        self.assertNotIn("<p>", corpo)
+
     def test_estimativa_sem_metadado(self):
         with TemporaryDirectory() as pasta:
             arquivo = Path(pasta) / "exemplo.md"
