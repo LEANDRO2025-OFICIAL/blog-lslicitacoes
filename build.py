@@ -301,6 +301,35 @@ def perfil():
 </div>"""
 
 
+# Faixa curta no topo da página inicial. Sem cargo público, sem órgão, sem e-mail pessoal.
+FRASE_TOPO = (
+    "Especialista em contratação pública há nove anos. Aqui eu explico licitações, contratos, "
+    "PPPs e leilões da B3 com a fonte oficial de cada informação."
+)
+
+
+def contato():
+    """Botão de contato: e-mail comercial da empresa se configurado; senão, Instagram da empresa."""
+    email = CONF.get("email_contato", "").strip()
+    if email:
+        return f'<a class="botao" href="mailto:{html.escape(email)}">Fale comigo</a>'
+    return (f'<a class="botao" href="https://www.instagram.com/{CONF["instagram_empresa"]}/" '
+            f'rel="noopener" target="_blank">Fale comigo</a>')
+
+
+def apresentacao():
+    return f"""<section class="apresentacao" aria-label="Quem escreve">
+<div class="faixa apresentacao-grade">
+<img src="/leandro-santos-retrato.webp" width="640" height="800" decoding="async"
+     alt="Leandro Santos">
+<div class="apresentacao-texto">
+<p class="apresentacao-nome">{CONF["autor"]}</p>
+<p>{FRASE_TOPO}</p>
+</div>
+<div class="apresentacao-acao">{contato()}<a class="apresentacao-sobre" href="/sobre/">Conheça a trajetória</a></div>
+</div></section>"""
+
+
 def capa(titulo, linha_fina="", antes="", depois=""):
     lf = f'<p class="linha-fina">{linha_fina}</p>' if linha_fina else ""
     return (f'<header class="capa"><div class="faixa entrada">{antes}<h1>{html.escape(titulo)}</h1>{lf}{depois}</div></header>')
@@ -408,7 +437,7 @@ def main():
         f'<em>{conta(len([p for p in posts if t in p["tags"]]))}</em></a>' for t, d, s in TEMAS)
     principal = next(iter(artigos or noticias), None)
     recentes = [p for p in posts if p is not principal][:6]
-    home = destaque(principal) if principal else capa(CONF["chamada"])
+    home = apresentacao() + (destaque(principal) if principal else capa(CONF["chamada"]))
     if recentes:
         home += (f'<section class="faixa bloco entrada"><h2 class="titulo-bloco">Últimas publicações</h2>'
                  f'{grade(recentes, 3)}</section>')
