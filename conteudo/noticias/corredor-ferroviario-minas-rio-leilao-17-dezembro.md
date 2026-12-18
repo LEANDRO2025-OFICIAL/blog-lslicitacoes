@@ -1,11 +1,15 @@
 ---
-titulo: Corredor ferroviário Minas-Rio vai a leilão na B3 em 17 de dezembro, com autorização de 99 anos
-resumo: A ANTT disputa na B3 a autorização para operar a malha Minas-Rio em dois lotes. Propostas foram entregues em 14 de dezembro e vence quem oferecer a maior outorga.
+titulo: Corredor ferroviário Minas-Rio: consórcio Minas-Angra vence o Lote 1 com outorga de R$ 300 mil
+resumo: No leilão de 17 de dezembro na B3, o Lote 1, com 625,9 km entre Iguatama e Barra Mansa, saiu por R$ 300 mil. O trecho até Angra dos Reis não recebeu proposta.
 data: 2026-12-15
 tags: Leilões da B3, PPPs e concessões
 publico: Fornecedores
 leitura: 3
 ---
+**Atualização de 18/12/2026: resultado do leilão.** Segundo a ANTT, o **Consórcio Logístico Integrado Minas-Angra** venceu o **Lote 1** com outorga de **R$ 300 mil**. O lote tem 625,868 km entre Iguatama (MG) e Barra Mansa (RJ), incluindo o ramal Varginha-Lavras. O **Lote 2**, de 107 km entre Barra Mansa e Angra dos Reis, não recebeu proposta, mas o vencedor do Lote 1 pode incorporá-lo se manifestar interesse até a entrega da documentação para o contrato. A agência prevê a assinatura do contrato de autorização entre fevereiro e março de 2027, com dois anos, a partir daí, para apresentar o projeto de recuperação e modernização. O projeto prevê 22 locomotivas e 599 vagões. Na véspera, em 16 de dezembro, a diretoria da ANTT aprovou o modelo de um segundo chamamento, com quatro trechos que somam 575,7 km em Goiás, Minas Gerais, São Paulo e Paraíba.
+
+O texto abaixo é a matéria original, publicada antes do leilão.
+
 A ANTT realiza na B3, em **17 de dezembro de 2026**, a sessão pública do **Edital de Chamamento nº 001/2026**, que escolhe quem vai operar e gerir a malha ferroviária do corredor Minas-Rio. Segundo o Ministério dos Transportes, são aproximadamente 700 quilômetros voltados ao transporte de produtos siderúrgicos e café. O recebimento dos envelopes ocorreu em 14 de dezembro, data que, segundo a ata de respostas da ANTT, consta do edital desde a publicação, em 1º de setembro.
 
 ## O que está em disputa
@@ -29,7 +33,7 @@ A outorga mínima simbólica mostra o desenho: o interesse do governo é ter alg
 
 ## Por que acompanhar
 
-É um teste do modelo de autorização ferroviária para devolver ao uso trechos que perderam tráfego. Se funcionar, a mesma lógica tende a ser repetida em outras malhas da carteira do ministério. O resultado do leilão será atualizado nesta página.
+É um teste do modelo de autorização ferroviária para devolver ao uso trechos que perderam tráfego. Se funcionar, a mesma lógica tende a ser repetida em outras malhas da carteira do ministério. O resultado está no topo desta página.
 
 ## O leilão em 7 imagens
 
@@ -51,4 +55,4 @@ Resumo em carrossel. As imagens são ilustrativas.
 
 **Observação:** o horário da sessão aparece de formas diferentes nos documentos oficiais (o edital traz mais de um horário e a ata de respostas registra uma retificação por comunicado relevante). Por isso não indicamos a hora aqui.
 
-Fontes: [ANTT, Edital de Chamamento nº 001/2026](https://www.gov.br/antt/pt-br/assuntos/ferrovias/novos-projetos-ferroviarios/chamamentos-publicos/sei_45377648_edital_de_chamamento_publico.pdf); [ANTT, ata de respostas ao edital](https://www.gov.br/antt/pt-br/assuntos/ferrovias/novos-projetos-ferroviarios/chamamentos-publicos/sei_48062487_relatorio_final_6189-2.pdf); [Ministério dos Transportes, carteira de ferrovias apresentada na B3](https://www.gov.br/transportes/pt-br/assuntos/noticias-/2026/09/ministerio-dos-transportes-apresenta-na-b3-carteira-para-reativar-ferrovias-ociosas-e-implantar-terminais-logisticos).
+Fontes: [ANTT, resultado do chamamento (17/12/2026)](https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/consorcio-logistico-integrado-minas-angra-vence-primeiro-chamamento-publico-ferroviario-da-antt); [ANTT, Edital de Chamamento nº 001/2026](https://www.gov.br/antt/pt-br/assuntos/ferrovias/novos-projetos-ferroviarios/chamamentos-publicos/sei_45377648_edital_de_chamamento_publico.pdf); [ANTT, ata de respostas ao edital](https://www.gov.br/antt/pt-br/assuntos/ferrovias/novos-projetos-ferroviarios/chamamentos-publicos/sei_48062487_relatorio_final_6189-2.pdf); [Ministério dos Transportes, carteira de ferrovias apresentada na B3](https://www.gov.br/transportes/pt-br/assuntos/noticias-/2026/09/ministerio-dos-transportes-apresenta-na-b3-carteira-para-reativar-ferrovias-ociosas-e-implantar-terminais-logisticos).
