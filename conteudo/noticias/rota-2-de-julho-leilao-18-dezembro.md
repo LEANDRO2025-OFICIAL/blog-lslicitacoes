@@ -36,6 +36,6 @@ No critério de menor tarifa com curva de aporte, os licitantes disputam o maior
 
 Para empresas de engenharia, pavimentação, sinalização e fornecimento de materiais, R$ 14,3 bilhões em obras ao longo do contrato significam anos de contratações pelo futuro concessionário. Para o gestor público, o projeto mostra como a modelagem da concessão distribui o investimento ao longo de três décadas.
 
-Em dezembro, a B3 também recebeu o leilão da Rota do Pequi, no dia 11, vencido pela Lucena Infraestrutura com deságio de 12,60%. O da Rota Agro Central, previsto para o dia 17, foi suspenso pela ANTT em 10 de dezembro. Vamos atualizar esta notícia com o resultado do leilão.
+Em dezembro, a B3 também recebeu o leilão da Rota do Pequi, no dia 11, vencido pela Lucena Infraestrutura com deságio de 12,60%. O da Rota Agro Central, previsto para o dia 17, foi suspenso pela ANTT em 10 de dezembro. O resultado está no topo desta página.
 
-Fonte: [ANTT, página do projeto BR-116/324/BA](https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116-324-BA).
+Fontes: [ANTT, resultado do leilão (18/12/2026)](https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/warehouse-infra-rodovias-vence-ultimo-leilao-rodoviario-de-2026-da-antt-com-desagio-de-19-45); [B3, resultado do leilão](https://www.b3.com.br/pt_br/noticias/warehouse-infra-rodovias-s-a-vence-leilao-na-b3-para-concessao-de-653-3-km-de-rodovias-na-bahia.htm); [ANTT, página do projeto BR-116/324/BA](https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/BR-116-324-BA).
