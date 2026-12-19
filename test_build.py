@@ -55,6 +55,10 @@ class Tema(unittest.TestCase):
                     self.assertEqual(len(ids), len(set(ids)))
                     for destino in re.findall(r'href="#([^"]+)"', doc):
                         self.assertIn(destino, ids)
+                    if arquivo == site / "index.html":
+                        self.assertIn('class="apresentacao"', doc)
+                        self.assertIn(build.FRASE_TOPO, doc)
+                        self.assertNotIn("\u2014", build.FRASE_TOPO)
                     if 'class="post"' in doc or arquivo.parent.name == "sobre":
                         self.assertIn(build.APRESENTACAO, doc)
                         for largura in (400, 800):
