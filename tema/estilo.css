@@ -115,6 +115,32 @@ nav a:is(:hover, [aria-current]), .rodape a:hover, .item a:hover, .trilha:hover 
   text-decoration-thickness: 2px;
 }
 
+/* Apresentação no topo da página inicial */
+.apresentacao { border-bottom: 1px solid var(--linha); }
+.apresentacao-grade {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.2rem 2rem;
+  align-items: center;
+  padding-block: 1.4rem;
+}
+.apresentacao img {
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 50%;
+  border: 3px solid var(--ouro);
+}
+.apresentacao-texto p { max-width: 60ch; color: var(--secundaria); line-height: 1.5; }
+.apresentacao-texto .apresentacao-nome {
+  font: 600 1.5rem/1.2 var(--serifa);
+  color: var(--titulo);
+  margin-bottom: .3rem;
+}
+.apresentacao-acao { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+.apresentacao-sobre { color: var(--titulo); font-weight: 600; text-decoration-color: var(--acento); }
+
 /* Abertura */
 .destaque, .rodape, .chamada {
   --titulo: #fffaf0;
@@ -372,6 +398,12 @@ th { background: var(--marinho); color: #fffaf0; font-weight: 600; }
   .capa h1, .linha-fina { margin-inline: 0; text-wrap: pretty; }
   .trilho, .capa .dados { justify-content: flex-start; }
   .dados > * + * { padding-left: .65rem; margin-left: .65rem; }
+  .apresentacao-grade { grid-template-columns: auto 1fr; gap: 1rem 1.1rem; }
+  .apresentacao-grade { align-items: start; }
+  .apresentacao img { width: 4.75rem; height: 4.75rem; }
+  .apresentacao-texto .apresentacao-nome { font-size: 1.3rem; }
+  .apresentacao-texto p { font-size: .97rem; }
+  .apresentacao-acao { grid-column: 1 / -1; }
   .perfil { flex-direction: column; gap: 1.4rem; align-items: flex-start; }
   .perfil img { width: 10rem; }
   .chamada .botao { padding-inline: .7rem; font-size: .94rem; }
