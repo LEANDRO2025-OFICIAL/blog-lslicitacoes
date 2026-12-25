@@ -35,6 +35,14 @@ class Tema(unittest.TestCase):
             arquivo.write_text("---\ntitulo: Teste\n---\n" + "texto " * 201, encoding="utf-8")
             self.assertEqual(build.le_post(arquivo)["leitura"], 2)
 
+    def test_gravura(self):
+        import gravura
+        for tema in gravura.FAMILIAS:
+            a = gravura.desenha("texto-a", tema)
+            self.assertEqual(a, gravura.desenha("texto-a", tema))
+            self.assertNotEqual(a, gravura.desenha("texto-b", tema))
+            self.assertLess(len(a), 20000)
+
     def test_site(self):
         with TemporaryDirectory() as pasta:
             site = Path(pasta) / "site"
