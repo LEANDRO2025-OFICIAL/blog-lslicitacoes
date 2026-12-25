@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leandro2025-oficial.github.io/blog-lslicitacoes/sitemap.xml
