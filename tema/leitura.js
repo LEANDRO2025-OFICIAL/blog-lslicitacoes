@@ -46,3 +46,19 @@ if (texto) {
   window.addEventListener('load', atualizarLeitura);
   indice?.addEventListener('toggle', atualizarLeitura);
 }
+
+// A imagem de cada texto se revela uma vez, ao entrar na tela.
+if (movimento.matches && 'IntersectionObserver' in window) {
+  const olho = new IntersectionObserver(entradas => {
+    for (const { isIntersecting, target } of entradas) {
+      if (!isIntersecting) continue;
+      olho.unobserve(target);
+      target.classList.add('gravada');
+      setTimeout(() => target.classList.remove('a-gravar', 'gravada'), 2300);
+    }
+  }, { threshold: 0.15 });
+  for (const img of document.querySelectorAll('img.gravura')) {
+    img.classList.add('a-gravar');
+    olho.observe(img);
+  }
+}

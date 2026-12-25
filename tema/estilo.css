@@ -312,7 +312,7 @@ h1 em { color: var(--ouro); font-weight: 470; }
 .item .resumo { font-size: 1.0625rem; max-width: 78ch; }
 .trilhas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
 .trilha { display: grid; grid-template-rows: auto auto 1fr auto; gap: .7rem; }
-.trilha img { width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: .5rem; }
+.trilha .gravura { width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: .5rem; }
 .trilha strong { font: 600 1.45rem/1.2 var(--serifa); letter-spacing: -.03em; }
 .trilha em { font-style: normal; font-weight: 600; }
 
@@ -492,7 +492,7 @@ th { background: var(--marinho); color: #fffaf0; font-weight: 600; }
   .publicos, .dados { font-size: .875rem; }
   .trilhas, .rodape-grade { grid-template-columns: 1fr; gap: 1.4rem; }
   .trilha { grid-template-columns: 7rem 1fr; grid-template-rows: auto auto 1fr; gap: .25rem 1.1rem; }
-  .trilha img { grid-row: 1 / -1; margin: 0; }
+  .trilha .gravura { grid-row: 1 / -1; margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html.mov .entrada { animation: entrada .45s ease-out; }
@@ -505,3 +505,29 @@ th { background: var(--marinho); color: #fffaf0; font-weight: 600; }
 .texto .imagem { margin-inline: 0; }
 .texto .imagem img { display: block; width: 100%; max-width: 540px; height: auto; border-radius: 6px; box-shadow: 0 1px 3px rgba(11, 32, 59, .18); }
 .texto .imagem figcaption { margin-top: .5em; font-family: var(--sans); font-size: .85em; color: var(--secundaria); }
+
+/* Fotos: preenchem o quadro que antes era da gravura e saem pela borda direita na abertura */
+.foto { object-fit: cover; background: #14304f; }
+.abertura .foto { aspect-ratio: 5 / 4; border-radius: 6px 0 0 6px; }
+.foto-capa { margin: 0; }
+.capa-texto .foto-capa .foto { width: 125%; aspect-ratio: 1; border-radius: 6px 0 0 6px; }
+.foto-capa figcaption { margin-top: .7rem; font-size: .8rem; line-height: 1.4; color: var(--secundaria); }
+.foto-capa figcaption a { color: inherit; }
+.item .foto, .trilha .foto, .manchete .foto { transition: scale .6s cubic-bezier(.2, .8, .2, 1), filter .6s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.item, .trilha, .manchete):hover .foto { scale: 1.025; filter: saturate(1.12) contrast(1.03); }
+}
+@media (max-width: 48rem) {
+  .abertura .foto { aspect-ratio: 16 / 10; border-radius: 0; }
+  .capa-texto .foto-capa .foto { width: calc(100% + 2 * var(--margem)); aspect-ratio: 16 / 10; border-radius: 0; }
+  .foto-capa figcaption { padding-bottom: 1.2rem; }
+  .item .foto { aspect-ratio: 1; }
+}
+
+
+/* A imagem de cada texto se revela em volta do centro quando chega à tela */
+@property --volta { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .a-gravar { --volta: 0deg; -webkit-mask-image: conic-gradient(from -90deg, #000 var(--volta), #0000 calc(var(--volta) + 34deg)); mask-image: conic-gradient(from -90deg, #000 var(--volta), #0000 calc(var(--volta) + 34deg)); scale: 1.07; transition: --volta 1.7s cubic-bezier(.35, .1, .25, 1), scale 1.9s cubic-bezier(.2, .8, .2, 1); }
+  .a-gravar.gravada { --volta: 360deg; scale: 1; }
+}
