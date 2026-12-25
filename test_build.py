@@ -43,6 +43,17 @@ class Tema(unittest.TestCase):
             self.assertNotEqual(a, gravura.desenha("texto-b", tema))
             self.assertLess(len(a), 20000)
 
+    def test_fotos(self):
+        fontes = [f["fonte"] for f in build.FOTOS.values()]
+        self.assertEqual(len(fontes), len(set(fontes)), "foto repetida")
+        for chave, f in build.FOTOS.items():
+            with self.subTest(chave=chave):
+                self.assertTrue(f["alt"] and f["autor"] and f["palavra"])
+                self.assertIn(f["licenca"], build.LICENCAS)
+                for final in ("", "-560"):
+                    self.assertTrue((build.RAIZ / f"tema/fotos/{chave}{final}.webp").is_file())
+        self.assertIn("/gravuras/texto-sem-foto.svg", build.imagem("texto-sem-foto"))
+
     def test_site(self):
         with TemporaryDirectory() as pasta:
             site = Path(pasta) / "site"

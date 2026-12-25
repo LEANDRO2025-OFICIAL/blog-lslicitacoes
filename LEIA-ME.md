@@ -23,6 +23,15 @@ leitura: 5
 ---
 ```
 
+## Foto de cada texto
+
+1. Ler o texto e escolher **uma palavra central**; procurar uma foto real que mostre essa palavra.
+2. Só foto com licença livre para uso comercial (Pexels, CC0, CC BY). Sem marca em destaque, dinheiro, rosto identificável ou órgão que o texto não cita. **Nunca repetir foto.**
+3. Salvar em `tema/fotos/` como `<nome-do-texto>.webp` (até 1280 px de largura) e `<nome-do-texto>-560.webp`.
+4. Registrar em `conteudo/fotos.json`: palavra, alt (o que aparece na foto), autor, licença, endereço da página da foto, largura e altura.
+
+Texto sem foto registrada sai com a gravura automática, então a publicação nunca trava por falta de imagem.
+
 ## Hospedagem recomendada (custo zero, menos manutenção)
 
 1. **Repositório próprio e separado para o blog.** O repositório do canal é privado e guarda vídeos; o blog não deve morar nele. O GitHub Pages gratuito só publica repositório público. Um repositório só com o blog pode ser público sem expor nada.

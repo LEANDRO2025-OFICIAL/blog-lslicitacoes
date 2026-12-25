@@ -227,6 +227,7 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
 <p class="marca">{CONF['titulo']}</p>
 <p>{CONF['subtitulo']}</p>
 <ul>{''.join(f'<li><a href="{h}">{n}</a></li>' for _, n, h, _ in PUBLICOS)}
+<li><a href="/creditos/">Créditos das fotos</a></li>
 <li><a href="/privacidade/">Privacidade</a></li></ul>
 </div>
 <div>
@@ -251,10 +252,40 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
     return doc.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
 
 
-def capa_img(p, preguica=True):
-    """Gravura do texto. É ornamento: alt vazio."""
-    return (f'<img src="/gravuras/{p["slug"]}.svg" alt="" width="{gravura.LARG}" height="{gravura.ALT}" decoding="async"'
-            + (' loading="lazy"' if preguica else "") + ' class="gravura">')
+FOTOS = json.loads((RAIZ / "conteudo" / "fotos.json").read_text(encoding="utf-8"))
+
+
+def imagem(chave, preguica=True, medidas="(max-width: 48rem) 100vw, 45vw", ornamento=False):
+    """Foto ligada à palavra central do texto; sem foto cadastrada, a gravura gerada (alt vazio)."""
+    carga = ' loading="lazy"' if preguica else ' fetchpriority="high"'
+    f = FOTOS.get(chave)
+    if not f:
+        return (f'<img src="/gravuras/{chave}.svg" alt="" width="{gravura.LARG}" height="{gravura.ALT}" decoding="async"'
+                f'{carga} class="gravura">')
+    return (f'<img src="/fotos/{chave}.webp" srcset="{BASE}/fotos/{chave}-560.webp 560w, {BASE}/fotos/{chave}.webp {f["largura"]}w"'
+            f' sizes="{medidas}" alt="{'' if ornamento else html.escape(f["alt"])}" width="{f["largura"]}" height="{f["altura"]}" decoding="async"'
+            f'{carga} class="gravura foto">')
+
+
+def capa_img(p, preguica=True, medidas="(max-width: 48rem) 100vw, 45vw"):
+    return imagem(p["slug"], preguica, medidas)
+
+
+LICENCAS = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+            "CC0": "https://creativecommons.org/publicdomain/zero/1.0/", "Licença Pexels": "https://www.pexels.com/license/"}
+
+
+def credito(chave):
+    f = FOTOS[chave]
+    return (f'<a href="{html.escape(f["fonte"])}" rel="noopener" target="_blank">{html.escape(f["autor"])}</a>, '
+            f'<a href="{LICENCAS[f["licenca"]]}" rel="noopener" target="_blank">{f["licenca"]}</a>')
+
+
+def capa_foto(p):
+    """Imagem da página do texto, com o crédito embaixo quando é foto."""
+    img = capa_img(p, False, "(max-width: 48rem) 100vw, 36vw")
+    if p["slug"] not in FOTOS: return img
+    return f'<figure class="foto-capa">{img}<figcaption>Foto: {credito(p["slug"])}</figcaption></figure>'
 
 
 def destaque(p):
@@ -309,7 +340,7 @@ def cartao(p, nivel=3):
 <h{nivel}><a href="/{secao(p)}/{p["slug"]}/">{html.escape(p["titulo"])}</a></h{nivel}>
 <p class="resumo">{html.escape(p["resumo"])}</p>
 </div>
-{capa_img(p)}
+{capa_img(p, True, "13rem")}
 </article>"""
 
 
@@ -418,7 +449,7 @@ def pagina_post(p, posts):
 <span itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
 <meta itemprop="name" content="{CONF["empresa"]}">
 </span>
-{capa(p["titulo"], html.escape(p["resumo"]), trilho, meta, capa_img(p, False))}
+{capa(p["titulo"], html.escape(p["resumo"]), trilho, meta, capa_foto(p))}
 <div class="faixa leitura{"" if toc else " leitura-simples"}">
 {toc}
 <div class="texto" itemprop="articleBody">
@@ -473,7 +504,7 @@ def main():
                 else '<p class="vazio">Primeiros textos em breve.</p>')
 
     trilhas = "".join(
-        f'<a class="trilha" href="/temas/{s}/"><img src="/gravuras/tema-{s}.svg" alt="" width="640" height="480" loading="lazy" decoding="async"><strong>{t}</strong><span>{d}</span>'
+        f'<a class="trilha" href="/temas/{s}/">{imagem(f"tema-{s}", True, "(max-width: 48rem) 7rem, 22vw", True)}<strong>{t}</strong><span>{d}</span>'
         f'<em>{conta(len([p for p in posts if t in p["tags"]]))}</em></a>' for t, d, s in TEMAS)
     principal = next(iter(artigos or noticias), None)
     recentes = [p for p in posts if p is not principal][:6]
@@ -509,6 +540,15 @@ def main():
               f'<div class="faixa leitura leitura-simples">'
               f'<div class="texto">{p["corpo"]}</div></div></article>'))
         urls.append(c)
+
+    no_ar = {p["slug"]: (f"/{secao(p)}/{p['slug']}/", p["titulo"]) for p in posts}
+    no_ar |= {f"tema-{s}": (f"/temas/{s}/", f"Tema {t}") for t, _, s in TEMAS}
+    linhas = "".join(f'<li><a href="{no_ar[c][0]}">{html.escape(no_ar[c][1])}</a>: {html.escape(FOTOS[c]["alt"])}. '
+                     f'Foto: {credito(c)}.</li>' for c in no_ar if c in FOTOS)
+    desc = "Autoria, licença e origem das fotos usadas no blog. Todas foram recortadas; nenhuma retrata o local da matéria, salvo quando a descrição diz."
+    grava("/creditos/", pagina("Créditos das fotos", desc, "/creditos/", capa("Créditos das fotos", desc)
+          + f'<div class="faixa leitura leitura-simples"><div class="texto"><ul>{linhas}</ul></div></div>'))
+    urls.append("/creditos/")
 
     base = CONF["url"].rstrip("/")
     hoje = date.today().isoformat()
