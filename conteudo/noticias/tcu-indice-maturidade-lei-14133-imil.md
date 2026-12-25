@@ -1,12 +1,12 @@
 ---
 titulo: TCU faz o 2º ciclo do índice que mede a implementação da Lei 14.133 nos órgãos federais
-resumo: Órgãos e entidades federais responderam ao IMIL entre 16 e 27 de novembro de 2026. Estados e municípios entram a partir de 2027. Veja o que isso significa para o seu órgão.
+resumo: Órgãos e entidades federais tiveram de 16 de novembro a 11 de dezembro de 2026, com a prorrogação, para responder ao IMIL. Estados e municípios entram a partir de 2027. Veja o que isso significa para o seu órgão.
 data: 2026-12-09
 tags: Licitações
 publico: Órgãos públicos
 leitura: 3
 ---
-O Tribunal de Contas da União (TCU) realizou o 2º ciclo do **Índice de Maturidade na Implementação da Lei de Licitações (IMIL)**. Órgãos e entidades federais responderam ao questionário de **16 a 27 de novembro de 2026**, no processo TC 011.227/2026-5. O 1º ciclo foi feito em 2024 e julgado no Acórdão 1.917/2024-Plenário.
+O Tribunal de Contas da União (TCU) realizou o 2º ciclo do **Índice de Maturidade na Implementação da Lei de Licitações (IMIL)**. O prazo para órgãos e entidades federais responderem ao questionário começou em **16 de novembro de 2026** e, previsto para terminar no dia 27, foi **prorrogado até 11 de dezembro de 2026**, no processo TC 011.227/2026-5. O 1º ciclo foi feito em 2024 e julgado no Acórdão 1.917/2024-Plenário.
 
 ## Estados e municípios são os próximos
 
