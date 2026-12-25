@@ -35,6 +35,14 @@ class Tema(unittest.TestCase):
             arquivo.write_text("---\ntitulo: Teste\n---\n" + "texto " * 201, encoding="utf-8")
             self.assertEqual(build.le_post(arquivo)["leitura"], 2)
 
+    def test_gravura(self):
+        import gravura
+        for tema in gravura.FAMILIAS:
+            a = gravura.desenha("texto-a", tema)
+            self.assertEqual(a, gravura.desenha("texto-a", tema))
+            self.assertNotEqual(a, gravura.desenha("texto-b", tema))
+            self.assertLess(len(a), 20000)
+
     def test_site(self):
         with TemporaryDirectory() as pasta:
             site = Path(pasta) / "site"
@@ -42,7 +50,7 @@ class Tema(unittest.TestCase):
                 build.main()
             home = (site / "index.html").read_text(encoding="utf-8")
             artigos = (site / "artigos/index.html").read_text(encoding="utf-8")
-            primeiro = re.search(r'<h2><a class="seta" href="([^"]+)"', artigos)
+            primeiro = re.search(r'<h2><a href="([^"]+)"', artigos)
             if primeiro:
                 self.assertIn(f'<h1><a href="{primeiro[1]}">', home)
             for arquivo in site.rglob("*.html"):

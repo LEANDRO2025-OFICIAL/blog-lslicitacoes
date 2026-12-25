@@ -8,6 +8,8 @@ import html, json, math, re, shutil, sys
 from datetime import date
 from pathlib import Path
 
+import gravura
+
 RAIZ = Path(__file__).parent
 CONF = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
 SAIDA = RAIZ / "site"
@@ -249,6 +251,12 @@ def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
     return doc.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
 
 
+def capa_img(p, preguica=True):
+    """Gravura do texto. É ornamento: alt vazio."""
+    return (f'<img src="/gravuras/{p["slug"]}.svg" alt="" width="{gravura.LARG}" height="{gravura.ALT}" decoding="async"'
+            + (' loading="lazy"' if preguica else "") + ' class="gravura">')
+
+
 def destaque(p):
     titulo = html.escape(p["titulo"])
     titulo = re.sub(r"^([^:]{1,22}:) ", r"<em>\1</em> ", titulo)
@@ -265,8 +273,30 @@ def destaque(p):
 <span>{p["leitura"]} min de leitura</span></div>
 </div>
 </div>
-<img src="/gravura.svg" alt="" width="580" height="580" class="gravura">
+{capa_img(p, False)}
 </div></section>"""
+
+
+def manchete(p):
+    """Texto recente com a gravura grande, para abrir a lista da página inicial."""
+    tema = f'<span>{html.escape(p["tags"][0])}</span>' if p["tags"] else ""
+    return f"""<article class="manchete">
+{capa_img(p)}
+<p class="dados"><strong>{nome_tipo(p)}</strong>{tema}<time datetime="{p["data"]}">{data_br(p["data"])}</time></p>
+<h3><a href="/{secao(p)}/{p["slug"]}/">{html.escape(p["titulo"])}</a></h3>
+<p class="resumo">{html.escape(p["resumo"])}</p>
+</article>"""
+
+
+def leitores(posts):
+    """Os dois públicos do blog, lado a lado, com os textos mais novos de cada um."""
+    lados = ""
+    for chave, rotulo, h, desc in PUBLICOS:
+        itens = "".join(f'<li><a href="/{secao(p)}/{p["slug"]}/">{html.escape(p["titulo"])}</a></li>'
+                        for p in [p for p in posts if serve(p, chave)][:3])
+        lados += (f'<div class="leitor leitor-{chave}"><h3>{rotulo}</h3><p>{desc}</p><ul>{itens}</ul>'
+                  f'<a class="leitor-todos" href="{h}">Ver todos os textos {rotulo[0].lower()}{rotulo[1:]}</a></div>')
+    return f'<section class="faixa bloco"><h2 class="titulo-bloco">De que lado da mesa você está?</h2><div class="leitores">{lados}</div></section>'
 
 
 def cartao(p, nivel=3):
@@ -276,9 +306,10 @@ def cartao(p, nivel=3):
 <time datetime="{p["data"]}"><b>{data.day:02}</b> {MESES[data.month-1][:3]} {data.year}</time>
 <div>
 <p class="dados"><strong>{nome_tipo(p)}</strong>{tema}<span>{p["leitura"]} min de leitura</span></p>
-<h{nivel}><a class="seta" href="/{secao(p)}/{p["slug"]}/">{html.escape(p["titulo"])}</a></h{nivel}>
+<h{nivel}><a href="/{secao(p)}/{p["slug"]}/">{html.escape(p["titulo"])}</a></h{nivel}>
 <p class="resumo">{html.escape(p["resumo"])}</p>
 </div>
+{capa_img(p)}
 </article>"""
 
 
@@ -330,9 +361,12 @@ def apresentacao():
 </div></section>"""
 
 
-def capa(titulo, linha_fina="", antes="", depois=""):
+def capa(titulo, linha_fina="", antes="", depois="", imagem=""):
     lf = f'<p class="linha-fina">{linha_fina}</p>' if linha_fina else ""
-    return (f'<header class="capa"><div class="faixa entrada">{antes}<h1>{html.escape(titulo)}</h1>{lf}{depois}</div></header>')
+    texto = f'{antes}<h1>{html.escape(titulo)}</h1>{lf}{depois}'
+    if imagem:
+        return f'<header class="capa capa-texto"><div class="faixa"><div class="entrada">{texto}</div>{imagem}</div></header>'
+    return f'<header class="capa"><div class="faixa entrada">{texto}</div></header>'
 
 
 def pagina_post(p, posts):
@@ -384,7 +418,7 @@ def pagina_post(p, posts):
 <span itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
 <meta itemprop="name" content="{CONF["empresa"]}">
 </span>
-{capa(p["titulo"], html.escape(p["resumo"]), trilho, meta)}
+{capa(p["titulo"], html.escape(p["resumo"]), trilho, meta, capa_img(p, False))}
 <div class="faixa leitura{"" if toc else " leitura-simples"}">
 {toc}
 <div class="texto" itemprop="articleBody">
@@ -416,6 +450,12 @@ def main():
             posts.append(p)
     posts.sort(key=lambda p: p["data"], reverse=True)
     urls = ["/"]
+    (SAIDA / "gravuras").mkdir()
+    for p in posts:
+        tema = slugify(p["tags"][0]) if p["tags"] else ""
+        (SAIDA / "gravuras" / f"{p['slug']}.svg").write_text(gravura.desenha(p["slug"], tema), encoding="utf-8")
+    for _, _, s in TEMAS:
+        (SAIDA / "gravuras" / f"tema-{s}.svg").write_text(gravura.desenha(s, s), encoding="utf-8")
 
     def grava(caminho, conteudo):
         destino = SAIDA / caminho.strip("/") / "index.html" if caminho != "/" else SAIDA / "index.html"
@@ -433,14 +473,17 @@ def main():
                 else '<p class="vazio">Primeiros textos em breve.</p>')
 
     trilhas = "".join(
-        f'<a class="trilha" href="/temas/{s}/"><strong>{t}</strong><span>{d}</span>'
+        f'<a class="trilha" href="/temas/{s}/"><img src="/gravuras/tema-{s}.svg" alt="" width="640" height="480" loading="lazy" decoding="async"><strong>{t}</strong><span>{d}</span>'
         f'<em>{conta(len([p for p in posts if t in p["tags"]]))}</em></a>' for t, d, s in TEMAS)
     principal = next(iter(artigos or noticias), None)
     recentes = [p for p in posts if p is not principal][:6]
     home = apresentacao() + (destaque(principal) if principal else capa(CONF["chamada"]))
     if recentes:
         home += (f'<section class="faixa bloco entrada"><h2 class="titulo-bloco">Últimas publicações</h2>'
-                 f'{grade(recentes, 3)}</section>')
+                 f'<div class="manchetes">{"".join(manchete(p) for p in recentes[:2])}</div>'
+                 f'{grade(recentes[2:], 3) if recentes[2:] else ""}'
+                 f'<p class="mais"><a href="/noticias/">Todas as notícias</a><a href="/artigos/">Todos os artigos</a></p></section>')
+        home += leitores(posts)
     home += (f'<section class="faixa bloco"><h2 class="titulo-bloco" id="temas">Temas</h2>'
              f'<div class="trilhas">{trilhas}</div></section>')
     grava("/", pagina(CONF["titulo"], CONF["descricao"], "/", home))
