@@ -8,7 +8,7 @@ leitura: 5
 ---
 Toda semana sai notícia de leilão de concessão ou de PPP na B3, e os dois nomes costumam aparecer como se fossem a mesma coisa. Não são. A Lei nº 11.079/2004 usa um critério simples para separar os modelos: de onde vem o dinheiro que remunera a empresa.
 
-## Concessão comum: só o usuário paga
+## Concessão comum: sem pagamento do governo
 
 É a concessão de serviço ou obra pública **sem contraprestação pecuniária do parceiro público**. A empresa vive da tarifa cobrada do usuário e das receitas que o contrato permitir. A Lei 11.079 diz expressamente que isso **não é PPP** (art. 2º, § 3º). Esse modelo segue a Lei nº 8.987/1995.
 
@@ -18,7 +18,7 @@ Toda semana sai notícia de leilão de concessão ou de PPP na B3, e os dois nom
 
 Há uma trava: se **mais de 70%** da remuneração do parceiro privado vier da Administração, a contratação depende de **autorização legislativa específica** (art. 10, § 3º).
 
-## Concessão administrativa: só o governo paga
+## Concessão administrativa: a Administração é a usuária e paga
 
 É o contrato de prestação de serviços em que a própria Administração é a usuária, direta ou indireta, ainda que envolva execução de obra ou fornecimento e instalação de bens (art. 2º, § 2º). Não há tarifa: quem paga é o poder público. A [PPP de esgoto da Cagece](/noticias/ppp-cagece-esgoto-104-municipios-leilao-16-dezembro/) foi licitada nesse modelo, com julgamento pelo menor valor de contraprestação mensal.
 
