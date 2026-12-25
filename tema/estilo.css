@@ -334,7 +334,7 @@ h1 em { color: var(--ouro); font-weight: 470; }
 .capa-texto > .faixa { display: grid; grid-template-columns: 1.7fr 1fr; gap: 4%; align-items: center; }
 .capa-texto h1 { margin: 0; font-size: clamp(2rem, 3.9vw, 3.5rem); text-wrap: pretty; }
 .capa-texto .linha-fina { margin-inline: 0; text-wrap: pretty; }
-.capa-texto :is(.trilho, .dados) { justify-content: flex-start; }
+.capa.capa-texto :is(.trilho, .dados) { justify-content: flex-start; }
 .capa-texto .gravura { width: 125%; }
 .capa-texto + .leitura { border-top: 0; padding-top: 0; }
 .linha-fina {
@@ -490,8 +490,9 @@ th { background: var(--marinho); color: #fffaf0; font-weight: 600; }
 }
 @media (max-width: 34rem) {
   .publicos, .dados { font-size: .875rem; }
-  .trilhas, .rodape-grade { grid-template-columns: 1fr; gap: 1rem; }
-  .trilha { gap: .4rem; }
+  .trilhas, .rodape-grade { grid-template-columns: 1fr; gap: 1.4rem; }
+  .trilha { grid-template-columns: 7rem 1fr; grid-template-rows: auto auto 1fr; gap: .25rem 1.1rem; }
+  .trilha img { grid-row: 1 / -1; margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html.mov .entrada { animation: entrada .45s ease-out; }

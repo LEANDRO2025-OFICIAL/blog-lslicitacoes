@@ -50,7 +50,7 @@ class Tema(unittest.TestCase):
                 build.main()
             home = (site / "index.html").read_text(encoding="utf-8")
             artigos = (site / "artigos/index.html").read_text(encoding="utf-8")
-            primeiro = re.search(r'<h2><a class="seta" href="([^"]+)"', artigos)
+            primeiro = re.search(r'<h2><a href="([^"]+)"', artigos)
             if primeiro:
                 self.assertIn(f'<h1><a href="{primeiro[1]}">', home)
             for arquivo in site.rglob("*.html"):
