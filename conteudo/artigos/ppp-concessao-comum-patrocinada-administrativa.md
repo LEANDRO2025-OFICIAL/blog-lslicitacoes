@@ -1,5 +1,6 @@
 ---
 titulo: PPP, concessão comum, patrocinada e administrativa: a diferença em quem paga a conta
+seo_titulo: Diferença entre PPP e concessão comum, patrocinada e administrativa
 resumo: A Lei 11.079/2004 separa as concessões pelo dinheiro: tarifa do usuário, tarifa mais pagamento do governo ou só pagamento do governo. Veja os limites de valor e prazo.
 data: 2026-12-25
 tags: PPPs e concessões

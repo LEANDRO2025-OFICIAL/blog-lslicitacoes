@@ -1,5 +1,6 @@
 ---
 titulo: Prazos mínimos para apresentação de propostas na Lei 14.133 (art. 55)
+seo_titulo: Prazos mínimos da Lei 14.133: tabela do art. 55
 resumo: De 8 a 60 dias úteis: a tabela completa dos prazos mínimos entre a divulgação do edital e a apresentação das propostas, e o que acontece quando o edital muda.
 data: 2026-12-02
 tags: Licitações

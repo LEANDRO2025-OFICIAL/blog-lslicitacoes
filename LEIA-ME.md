@@ -15,8 +15,10 @@ Cabeçalho de um texto:
 ```
 ---
 titulo: Título com a palavra que a pessoa digita no Google
+seo_titulo: opcional, até 60 letras; troca só o título que aparece no Google
 resumo: 1 ou 2 frases (vira a descrição no Google, até ~155 caracteres)
 data: 2026-12-02
+atualizado: 2026-12-10 (só quando o conteúdo mudar; vai para o topo do texto e para o mapa do site)
 tags: Para órgãos públicos, Para fornecedores
 publico: Órgãos públicos
 leitura: 5

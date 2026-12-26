@@ -54,11 +54,29 @@ class Tema(unittest.TestCase):
                     self.assertTrue((build.RAIZ / f"tema/fotos/{chave}{final}.webp").is_file())
         self.assertIn("/gravuras/texto-sem-foto.svg", build.imagem("texto-sem-foto"))
 
+    def test_verificacao_google(self):
+        with patch.dict(build.CONF, {"google_verificacao": ""}):
+            self.assertNotIn("google-site-verification", build.pagina("T", "D", "/", ""))
+        with patch.dict(build.CONF, {"google_verificacao": "abc_123"}):
+            self.assertIn('<meta name="google-site-verification" content="abc_123">', build.pagina("T", "D", "/", ""))
+
     def test_site(self):
         with TemporaryDirectory() as pasta:
             site = Path(pasta) / "site"
             with patch.object(build, "SAIDA", site):
                 build.main()
+            mapa = (site / "sitemap.xml").read_text(encoding="utf-8")
+            for pasta in ("artigos", "noticias"):
+                for fonte in (build.RAIZ / "conteudo" / pasta).glob("*.md"):
+                    p = build.le_post(fonte)
+                    if p.get("rascunho") == "sim": continue
+                    with self.subTest(texto=fonte.stem):
+                        self.assertIn(f"/{pasta}/{fonte.stem}/</loc><lastmod>{build.modificado(p)}</lastmod>", mapa)
+                        doc = (site / pasta / fonte.stem / "index.html").read_text(encoding="utf-8")
+                        if p.get("seo_titulo"):
+                            self.assertLessEqual(len(p["seo_titulo"]), 70)
+                            self.assertIn(f"<title>{build.html.escape(p['seo_titulo'])}</title>", doc)
+                        self.assertEqual('itemprop="image" href="' + build.CONF["url"] + "/fotos/" in doc, fonte.stem in build.FOTOS)
             home = (site / "index.html").read_text(encoding="utf-8")
             artigos = (site / "artigos/index.html").read_text(encoding="utf-8")
             primeiro = re.search(r'<h2><a href="([^"]+)"', artigos)

@@ -2,6 +2,7 @@
 titulo: Corredor ferroviário Minas-Rio: consórcio Minas-Angra vence o Lote 1 com outorga de R$ 300 mil
 resumo: No leilão de 17 de dezembro na B3, o Lote 1, com 625,9 km entre Iguatama e Barra Mansa, saiu por R$ 300 mil. O trecho até Angra dos Reis não recebeu proposta.
 data: 2026-12-15
+atualizado: 2026-12-18
 tags: Leilões da B3, PPPs e concessões
 publico: Fornecedores
 leitura: 3

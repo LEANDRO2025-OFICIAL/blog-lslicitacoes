@@ -1,5 +1,6 @@
 ---
 titulo: Impugnação do edital na Lei 14.133: prazo, quem pode e o que acontece depois
+seo_titulo: Impugnação do edital: prazo e quem pode (art. 164)
 resumo: O art. 164 dá a qualquer pessoa o direito de impugnar o edital ou pedir esclarecimento até 3 dias úteis antes da abertura. Veja como contar o prazo e como não desperdiçar essa ferramenta.
 data: 2026-12-02
 tags: Licitações

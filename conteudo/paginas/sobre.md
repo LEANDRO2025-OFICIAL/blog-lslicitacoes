@@ -16,6 +16,6 @@ Os textos são escritos por **Leandro Santos**, que atua com licitações e comp
 ## Onde acompanhar
 
 - Instagram: [@oficialleandrosantos](https://www.instagram.com/oficialleandrosantos/) e [@lslicitacoes](https://www.instagram.com/lslicitacoes/)
-- YouTube: [@lslicitacoes](https://www.youtube.com/@lslicitacoes)
+- YouTube: [Leandro Santos I Licitações](https://www.youtube.com/@LeandroSantosILSLicitacoes)
 
 O conteúdo é informativo e não substitui a análise jurídica do caso concreto.
