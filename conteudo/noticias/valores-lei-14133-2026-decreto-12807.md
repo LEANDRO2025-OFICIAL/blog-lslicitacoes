@@ -1,5 +1,6 @@
 ---
 titulo: Valores da Lei 14.133 em 2026: dispensa vai a R$ 65.492,11 para compras e R$ 130.984,20 para obras
+seo_titulo: Valores da Lei 14.133 em 2026: limites de dispensa e tabela
 resumo: O Decreto nº 12.807/2025 atualizou os valores da Lei de Licitações a partir de 1º de janeiro de 2026. Veja a tabela e o que esperar para 2027.
 data: 2026-12-02
 tags: Licitações

@@ -1,5 +1,6 @@
 ---
 titulo: Pesquisa de preços na Lei 14.133: os 5 parâmetros do art. 23 e os erros que derrubam o valor estimado
+seo_titulo: Pesquisa de preços na Lei 14.133: os 5 parâmetros do art. 23
 resumo: Painel de preços, contratações similares, sites, cotação com 3 fornecedores e notas fiscais eletrônicas. Como montar uma pesquisa de preços que se sustenta no controle.
 data: 2026-12-01
 tags: Licitações

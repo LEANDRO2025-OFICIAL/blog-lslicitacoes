@@ -2,6 +2,7 @@
 titulo: TCU faz o 2º ciclo do índice que mede a implementação da Lei 14.133 nos órgãos federais
 resumo: Órgãos e entidades federais tiveram de 16 de novembro a 11 de dezembro de 2026, com a prorrogação, para responder ao IMIL. Estados e municípios entram a partir de 2027. Veja o que isso significa para o seu órgão.
 data: 2026-12-09
+atualizado: 2026-12-25
 tags: Licitações
 publico: Órgãos públicos
 leitura: 3

@@ -152,6 +152,11 @@ def secao(p):
     return "artigos" if p["tipo"] == "artigo" else "noticias"
 
 
+def modificado(p):
+    """Data da última mudança de conteúdo: 'atualizado' se houver, senão a de publicação."""
+    return p.get("atualizado") or p["data"]
+
+
 def nome_tipo(p):
     return "Artigo" if p["tipo"] == "artigo" else "Notícia"
 
@@ -171,9 +176,13 @@ def conta(n):
     return "Em breve" if n == 0 else ("1 texto" if n == 1 else f"{n} textos")
 
 
-def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website"):
+def pagina(titulo, descricao, caminho, corpo, extra_head="", tipo="website", titulo_busca=""):
     url = CONF["url"].rstrip("/") + caminho
-    t = titulo if titulo == CONF["titulo"] else f"{titulo} | {CONF['titulo']}"
+    # titulo_busca (campo seo_titulo do texto) muda só o <title>; o título da página continua igual
+    t = titulo_busca or (titulo if titulo == CONF["titulo"] else f"{titulo} | {CONF['titulo']}")
+    chave = CONF.get("google_verificacao", "").strip()
+    if chave:
+        extra_head = f'<meta name="google-site-verification" content="{html.escape(chave)}">\n{extra_head}'
 
     def elo(n, h):
         aqui = ' aria-current="page"' if caminho.startswith(h) else ""
@@ -434,14 +443,15 @@ def pagina_post(p, posts):
     relacionados = (f'<section class="relacionados"><h2>Continue lendo</h2><div class="lista">'
                     f'{"".join(cartao(o) for o in rel)}</div></section>') if rel else ""
     base = CONF["url"].rstrip("/")
+    foto = (f'<link itemprop="image" href="{base}/fotos/{p["slug"]}.webp">\n' if p["slug"] in FOTOS else "")
     corpo = f"""<article class="post" itemscope itemtype="https://schema.org/{esquema}">
 <meta itemprop="headline" content="{html.escape(p["titulo"])}">
 <meta itemprop="description" content="{html.escape(p["resumo"])}">
 <meta itemprop="datePublished" content="{p["data"]}">
-<meta itemprop="dateModified" content="{p.get("atualizado", p["data"])}">
+<meta itemprop="dateModified" content="{modificado(p)}">
 <meta itemprop="inLanguage" content="pt-BR">
 <link itemprop="mainEntityOfPage" href="{base}{caminho}">
-<span itemprop="author" itemscope itemtype="https://schema.org/Person">
+{foto}<span itemprop="author" itemscope itemtype="https://schema.org/Person">
 <meta itemprop="name" content="{CONF["autor"]}">
 <link itemprop="image" href="{base}/img/fundador-800.webp">
 <link itemprop="url" href="{base}/sobre/">
@@ -467,7 +477,7 @@ def pagina_post(p, posts):
 </aside>
 {relacionados}
 </div>"""
-    return caminho, pagina(p["titulo"], p["resumo"], caminho, corpo, head, "article")
+    return caminho, pagina(p["titulo"], p["resumo"], caminho, corpo, head, "article", p.get("seo_titulo", ""))
 
 
 def main():
@@ -480,7 +490,10 @@ def main():
             if p.get("rascunho") == "sim" and "--rascunhos" not in sys.argv: continue
             posts.append(p)
     posts.sort(key=lambda p: p["data"], reverse=True)
-    urls = ["/"]
+    def recente(itens):
+        return max((modificado(p) for p in itens), default="")
+
+    urls = {"/": recente(posts)}  # endereço -> data da última mudança real (vazia sai sem lastmod)
     (SAIDA / "gravuras").mkdir()
     for p in posts:
         tema = slugify(p["tags"][0]) if p["tags"] else ""
@@ -494,7 +507,7 @@ def main():
         destino.write_text(conteudo, encoding="utf-8")
 
     for p in posts:
-        c, h = pagina_post(p, posts); grava(c, h); urls.append(c)
+        c, h = pagina_post(p, posts); grava(c, h); urls[c] = modificado(p)
 
     artigos = [p for p in posts if p["tipo"] == "artigo"]
     noticias = [p for p in posts if p["tipo"] == "noticia"]
@@ -519,18 +532,18 @@ def main():
              f'<div class="trilhas">{trilhas}</div></section>')
     grava("/", pagina(CONF["titulo"], CONF["descricao"], "/", home))
 
-    def lista(titulo, desc, caminho, miolo):
-        grava(caminho, pagina(titulo, desc, caminho, capa(titulo, desc) + f'<section class="faixa bloco">{miolo}</section>'))
-        urls.append(caminho)
+    def lista(titulo, desc, caminho, itens):
+        grava(caminho, pagina(titulo, desc, caminho, capa(titulo, desc) + f'<section class="faixa bloco">{grade(itens)}</section>'))
+        urls[caminho] = recente(itens)
 
     lista("Artigos", "Guias práticos sobre licitações, contratos, PPPs, concessões e leilões da B3.",
-          "/artigos/", grade(artigos))
+          "/artigos/", artigos)
     lista("Notícias", "Decretos, valores, normas e decisões que mudam a rotina das licitações, com a fonte oficial.",
-          "/noticias/", grade(noticias))
+          "/noticias/", noticias)
     for t, d, s in TEMAS:
-        lista(t, d, f"/temas/{s}/", grade([p for p in posts if t in p["tags"]]))
+        lista(t, d, f"/temas/{s}/", [p for p in posts if t in p["tags"]])
     for k, rot, h, d in PUBLICOS:
-        lista(rot, d, h, grade([p for p in posts if serve(p, k)]))
+        lista(rot, d, h, [p for p in posts if serve(p, k)])
 
     for f in sorted((RAIZ / "conteudo" / "paginas").glob("*.md")):
         p = le_post(f); c = f"/{p['slug']}/"
@@ -539,7 +552,7 @@ def main():
               f'<article>{capa(p["titulo"], html.escape(p["resumo"]))}{autor}'
               f'<div class="faixa leitura leitura-simples">'
               f'<div class="texto">{p["corpo"]}</div></div></article>'))
-        urls.append(c)
+        urls[c] = modificado(p)
 
     no_ar = {p["slug"]: (f"/{secao(p)}/{p['slug']}/", p["titulo"]) for p in posts}
     no_ar |= {f"tema-{s}": (f"/temas/{s}/", f"Tema {t}") for t, _, s in TEMAS}
@@ -548,13 +561,12 @@ def main():
     desc = "Autoria, licença e origem das fotos usadas no blog. Todas foram recortadas; nenhuma retrata o local da matéria, salvo quando a descrição diz."
     grava("/creditos/", pagina("Créditos das fotos", desc, "/creditos/", capa("Créditos das fotos", desc)
           + f'<div class="faixa leitura leitura-simples"><div class="texto"><ul>{linhas}</ul></div></div>'))
-    urls.append("/creditos/")
+    urls["/creditos/"] = ""
 
     base = CONF["url"].rstrip("/")
-    hoje = date.today().isoformat()
     (SAIDA / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{base}{u}</loc><lastmod>{hoje}</lastmod></url>\n" for u in urls) + "</urlset>\n",
+        + "".join(f"<url><loc>{base}{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls.items()) + "</urlset>\n",
         encoding="utf-8")
     (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     itens = "".join(

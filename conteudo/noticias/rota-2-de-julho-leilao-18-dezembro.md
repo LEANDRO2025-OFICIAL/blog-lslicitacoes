@@ -2,6 +2,7 @@
 titulo: Rota 2 de Julho: Warehouse Infra Rodovias vence leilão de 653 km na Bahia com deságio de 19,45%
 resumo: A disputa pela BR-116 e BR-324 na Bahia foi decidida a viva-voz contra o Consórcio Independência 116 & 324. São 30 anos de contrato e R$ 14,33 bilhões em investimentos.
 data: 2026-12-10
+atualizado: 2026-12-19
 tags: Leilões da B3, PPPs e concessões
 publico: Fornecedores
 leitura: 3

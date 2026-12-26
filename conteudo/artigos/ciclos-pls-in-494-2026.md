@@ -1,5 +1,6 @@
 ---
 titulo: CICLOS: o que muda no Plano de Logística Sustentável com a IN 494/2026
+seo_titulo: CICLOS e PLS: o que muda com a IN SEGES/MGI 494/2026
 resumo: A IN SEGES/MGI 494/2026 leva o Plano de Logística Sustentável para dentro de um sistema federal, fixa vigência de 2 a 4 anos e prazo até 31 de março. Veja o que o órgão precisa fazer.
 data: 2026-12-14
 tags: Licitações, Contratos

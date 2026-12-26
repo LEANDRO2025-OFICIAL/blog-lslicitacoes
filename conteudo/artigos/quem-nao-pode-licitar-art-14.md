@@ -1,5 +1,6 @@
 ---
 titulo: Quem não pode disputar licitação: os seis impedimentos do art. 14 da Lei 14.133
+seo_titulo: Quem não pode participar de licitação: art. 14 da Lei 14.133
 resumo: Autor do projeto, empresa sancionada, parente de quem conduz a licitação e empresas do mesmo grupo disputando entre si. Veja o que a lei proíbe e onde ela abre exceção.
 data: 2026-12-24
 tags: Licitações

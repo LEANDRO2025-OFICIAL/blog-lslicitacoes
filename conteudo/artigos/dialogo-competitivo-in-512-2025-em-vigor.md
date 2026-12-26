@@ -1,5 +1,6 @@
 ---
 titulo: Diálogo competitivo já está valendo na esfera federal: o que a IN 512/2025 exige
+seo_titulo: Diálogo competitivo: fases e prazos da IN 512/2025
 resumo: Desde 30 de novembro de 2026, órgãos federais têm regra própria para usar a modalidade. Veja quando cabe, as três fases, os prazos mínimos e o que muda para o fornecedor.
 data: 2026-12-13
 tags: Licitações

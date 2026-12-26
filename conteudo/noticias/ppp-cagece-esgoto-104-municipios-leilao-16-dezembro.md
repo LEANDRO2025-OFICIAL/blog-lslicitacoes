@@ -2,6 +2,7 @@
 titulo: PPP de esgoto da Cagece: dois blocos arrematados na B3, com R$ 2,91 bilhões em investimentos
 resumo: O Consórcio Carnaúba levou o Centro-Leste com proposta de R$ 6,1 bilhões e o Consórcio Jangadeiro, o Três Climas-Maciço, com R$ 4,6 bilhões. Os dois blocos somam 46 municípios do interior do Ceará e contratos de 28 anos.
 data: 2026-12-11
+atualizado: 2026-12-21
 tags: Leilões da B3, PPPs e concessões
 publico: Fornecedores
 leitura: 3

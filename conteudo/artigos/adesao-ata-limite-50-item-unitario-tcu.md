@@ -1,5 +1,6 @@
 ---
 titulo: Carona em ata de registro de preços: TCU diz que o limite de 50% vale até para item de uma unidade só
+seo_titulo: Carona em ata: limite de 50% vale para item unitário (TCU)
 resumo: Ao responder ao MGI, o Plenário do TCU fixou que o limite individual de adesão do art. 86, § 4º, da Lei 14.133 não tem exceção para itens unitários indivisíveis.
 data: 2026-12-17
 tags: Licitações
