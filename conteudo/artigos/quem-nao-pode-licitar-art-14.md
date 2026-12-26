@@ -37,6 +37,6 @@ Em licitação ligada a projeto total ou parcialmente financiado por agência of
 
 ## Na prática
 
-Para o fornecedor, a conferência é rápida e evita perder tempo e dinheiro com proposta que será desclassificada, além do risco de responder por declaração falsa. Para o gestor, o ponto que mais escapa é o inciso IV: se a vedação por vínculo e parentesco não estiver escrita no edital, a lei não foi seguida.
+Para o fornecedor, a conferência é rápida e evita perder tempo e dinheiro com proposta que será desclassificada, além do risco de responder por declaração falsa. Para o gestor, o ponto que mais escapa é o inciso IV: se a vedação por vínculo e parentesco não estiver escrita no edital, a lei não foi seguida, e a falha pode ser apontada em [impugnação do edital](/artigos/impugnacao-do-edital-prazo-art-164/).
 
 Fonte: [Lei nº 14.133/2021, art. 14 (Planalto)](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm).
