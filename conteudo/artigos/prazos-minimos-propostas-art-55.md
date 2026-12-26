@@ -7,7 +7,7 @@ tags: Licitações
 publico: Órgãos e fornecedores
 leitura: 5
 ---
-O prazo entre a divulgação do edital e a apresentação das propostas não é escolha livre do órgão. O art. 55 da Lei nº 14.133/2021 fixa mínimos, todos contados em **dias úteis**, a partir da data de divulgação do edital. Errar esse prazo é uma das falhas mais fáceis de apontar numa impugnação.
+O prazo entre a divulgação do edital e a apresentação das propostas não é escolha livre do órgão. O art. 55 da Lei nº 14.133/2021 fixa mínimos, todos contados em **dias úteis**, a partir da data de divulgação do edital. Errar esse prazo é uma das falhas mais fáceis de apontar numa [impugnação do edital](/artigos/impugnacao-do-edital-prazo-art-164/).
 
 ## A tabela do art. 55
 

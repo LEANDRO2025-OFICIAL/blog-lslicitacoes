@@ -10,7 +10,7 @@ Ao ler "pregão suspenso", guarde o aviso e abra o ato que mudou o andamento. Su
 
 ## Suspensão: o certame fica em pausa
 
-A Administração pode suspender a sessão para revisar uma especificação que gerou dúvida, por exemplo. A licitação pode voltar a tramitar depois da análise. Se a alteração do edital afetar a formulação das propostas, será necessária nova divulgação na forma original, respeitando os prazos correspondentes (art. 55, § 1º, da Lei 14.133/2021).
+A Administração pode suspender a sessão para revisar uma especificação que gerou dúvida, por exemplo. A licitação pode voltar a tramitar depois da análise. Se a alteração do edital afetar a formulação das propostas, será necessária nova divulgação na forma original, respeitando os [prazos correspondentes](/artigos/prazos-minimos-propostas-art-55/) (art. 55, § 1º, da Lei 14.133/2021).
 
 ## Revogação: a Administração encerra o certame por conveniência e oportunidade
 
