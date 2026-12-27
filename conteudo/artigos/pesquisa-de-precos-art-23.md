@@ -7,7 +7,7 @@ tags: Licitações
 publico: Órgãos públicos
 leitura: 7
 ---
-Valor estimado mal feito contamina o processo inteiro: gera sobrepreço, licitação deserta ou disputa com preço inexequível. O art. 23 da Lei nº 14.133/2021 diz de onde o preço pode sair. Conhecer essas fontes é o que separa uma pesquisa defensável de um "mapa de três orçamentos".
+Valor estimado mal feito contamina o processo inteiro: gera sobrepreço, licitação deserta ou disputa com preço inexequível. Também pode levar a erro no enquadramento da [dispensa por valor](/noticias/valores-lei-14133-2026-decreto-12807/). O art. 23 da Lei nº 14.133/2021 diz de onde o preço pode sair. Conhecer essas fontes é o que separa uma pesquisa defensável de um "mapa de três orçamentos".
 
 ## A regra geral
 

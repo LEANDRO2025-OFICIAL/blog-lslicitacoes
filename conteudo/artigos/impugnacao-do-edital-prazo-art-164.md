@@ -40,7 +40,7 @@ Uma boa impugnação é objetiva. Ela aponta o item do edital, cita o dispositiv
 
 ## O que acontece se a impugnação for acolhida
 
-Se a Administração corrigir o edital, entra em cena o art. 55, § 1º: a modificação exige nova divulgação, na mesma forma da divulgação inicial, com reabertura dos prazos mínimos, salvo quando a alteração não comprometer a formulação das propostas. Na prática, uma impugnação bem feita pode adiar a sessão e dar tempo para a sua empresa competir em condições iguais.
+Se a Administração corrigir o edital, entra em cena o art. 55, § 1º: a modificação exige nova divulgação, na mesma forma da divulgação inicial, com reabertura dos [prazos mínimos](/artigos/prazos-minimos-propostas-art-55/), salvo quando a alteração não comprometer a formulação das propostas. Na prática, uma impugnação bem feita pode adiar a sessão e dar tempo para a sua empresa competir em condições iguais.
 
 ## Checklist rápido para fornecedores
 
@@ -56,6 +56,6 @@ Se a Administração corrigir o edital, entra em cena o art. 55, § 1º: a modif
 
 **O prazo é em dias corridos?** Não. São dias úteis, tanto para quem impugna quanto para a resposta da Administração.
 
-**A impugnação suspende a licitação?** A lei não prevê suspensão automática. O que muda a data é a alteração do edital que afete as propostas, conforme o art. 55, § 1º.
+**A impugnação suspende a licitação?** A lei não prevê [suspensão](/artigos/licitacao-suspensa-revogada-anulada/) automática. O que muda a data é a alteração do edital que afete as propostas, conforme o art. 55, § 1º.
 
 Fonte: [Lei nº 14.133/2021, arts. 55 e 164 (Planalto)](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm).

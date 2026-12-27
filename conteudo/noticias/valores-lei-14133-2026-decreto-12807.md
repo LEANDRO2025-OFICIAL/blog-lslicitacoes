@@ -25,7 +25,7 @@ Os valores da Lei nº 14.133/2021 não são fixos. Todo ano um ato do Poder Exec
 
 ## O que muda na prática
 
-Para enquadrar uma dispensa por valor, use o limite do ano em curso e lembre do art. 75, § 1º: conta o **somatório** do que a mesma unidade gestora gastou no exercício com objetos de mesma natureza, não o valor de cada compra isolada. Usar a tabela do ano anterior ou olhar só a compra isolada leva a dispensa irregular.
+Para enquadrar uma dispensa por valor, use o limite do ano em curso e lembre do art. 75, § 1º: conta o **somatório** do que a mesma unidade gestora gastou no exercício com objetos de mesma natureza, não o valor de cada compra isolada. O valor da compra vem de uma [pesquisa de preços](/artigos/pesquisa-de-precos-art-23/) bem feita. Usar a tabela do ano anterior ou olhar só a compra isolada leva a dispensa irregular.
 
 ## E em 2027?
 

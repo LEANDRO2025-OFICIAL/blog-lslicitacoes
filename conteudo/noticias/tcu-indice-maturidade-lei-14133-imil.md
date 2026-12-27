@@ -19,7 +19,7 @@ Segundo o TCU, as respostas não serão usadas, por si sós, para responsabiliza
 
 ## Como se preparar desde já
 
-- Verificar se o órgão tem regulamentos próprios da Lei 14.133 publicados (agentes de contratação, pesquisa de preços, contratação direta).
+- Verificar se o órgão tem regulamentos próprios da Lei 14.133 publicados (agentes de contratação, [pesquisa de preços](/artigos/pesquisa-de-precos-art-23/), contratação direta).
 - Avaliar se o órgão já adotou o plano de contratações anual.
 - Designar formalmente agente de contratação, equipe de apoio e fiscais de contrato.
 - Registrar contratações e contratos no PNCP.
