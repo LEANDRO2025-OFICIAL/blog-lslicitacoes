@@ -3,6 +3,7 @@ titulo: Valores da Lei 14.133 em 2026: dispensa vai a R$ 65.492,11 para compras 
 seo_titulo: Valores da Lei 14.133 em 2026: limites de dispensa e tabela
 resumo: O Decreto nº 12.807/2025 atualizou os valores da Lei de Licitações a partir de 1º de janeiro de 2026. Veja a tabela e o que esperar para 2027.
 data: 2026-12-02
+atualizado: 2026-12-28
 tags: Licitações
 publico: Órgãos e fornecedores
 leitura: 4
@@ -30,5 +31,7 @@ Para enquadrar uma dispensa por valor, use o limite do ano em curso e lembre do 
 ## E em 2027?
 
 O Decreto nº 12.807/2025 delegou à autoridade máxima do Ministério da Gestão e da Inovação em Serviços Públicos a atualização dos valores nos exercícios seguintes. Até a data deste texto, o ato com os valores de 2027 **não foi publicado**. Estimativas que circulam na internet não servem para enquadrar contratação. Assim que o ato sair no Diário Oficial da União e no PNCP, atualizaremos esta notícia.
+
+A partir de 1º de janeiro de 2027, esses valores também definem o teto da [licitação exclusiva para ME e EPP](/noticias/licitacao-exclusiva-me-epp-mei-lc-238-2026/).
 
 Fonte: [Decreto nº 12.807/2025 (Planalto)](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12807.htm).
