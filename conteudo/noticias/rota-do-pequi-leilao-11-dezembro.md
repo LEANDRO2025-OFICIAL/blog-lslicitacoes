@@ -1,11 +1,21 @@
 ---
-titulo: Lucena Infraestrutura vence o leilão da Rota do Pequi com deságio de 12,60% no pedágio
-resumo: Três grupos disputaram na B3 os 211,6 km das BRs 060 e 153 entre Brasília e Hidrolândia. O contrato é de 28 anos e inclui o Contorno de Goiânia.
+titulo: Rota do Pequi: ANTT amplia em 30 dias a análise da habilitação da Lucena
+seo_titulo: Rota do Pequi: ANTT amplia análise da habilitação
+resumo: A Lucena fez a melhor proposta, com 12,60% de deságio, mas ainda não está habilitada. A ANTT ganhou mais 30 dias para analisar os documentos.
 data: 2026-12-12
+atualizado: 2026-12-30
 tags: Leilões da B3, PPPs e concessões
 publico: Fornecedores
 leitura: 3
 ---
+**Atualização de 30/12/2026: a habilitação ainda está em análise.** Em notícia de 23 de dezembro, a ANTT informou que [ampliou em 30 dias o prazo para analisar a documentação de qualificação](https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/antt-amplia-prazo-para-verificar-cumprimento-das-exigencias-do-leilao-da-rota-do-pequi) da Lucena Infraestrutura. O resultado preliminar estava previsto para 24 de dezembro. A empresa entregou os documentos em 18 de dezembro, dentro do prazo do edital.
+
+A Comissão do Processo Competitivo, com apoio técnico da B3, verifica a regularidade jurídica, fiscal e trabalhista, a capacidade técnica e econômico-financeira e a existência de impedimentos para contratar com o poder público. Ela pode fazer diligências e pedir esclarecimentos. As exigências de habilitação não mudaram.
+
+A agência é expressa: o primeiro lugar na disputa de preços não dá direito automático à concessão. Se a Lucena for inabilitada e a decisão for mantida depois dos recursos, ela não assume o controle da concessionária. A transferência ainda depende de homologação pela Diretoria Colegiada da ANTT, garantias financeiras e autorizações. Até lá, a Triunfo Concebra continua operando o trecho.
+
+O texto abaixo é a matéria original, sobre a disputa de preços de 11 de dezembro. Veja também o resultado do [leilão da Rota 2 de Julho](/noticias/rota-2-de-julho-leilao-18-dezembro/), na Bahia.
+
 A **Lucena Infraestrutura** venceu o leilão da **Rota do Pequi**, realizado na B3, em São Paulo, na sexta-feira, 11 de dezembro de 2026, com **deságio de 12,60%** sobre a tarifa básica de pedágio. O trecho tem 211,6 quilômetros das BRs 060 e 153, entre Brasília (DF) e Hidrolândia (GO), e é o principal corredor rodoviário entre Brasília e Goiânia.
 
 ## Como foi a disputa
@@ -38,6 +48,6 @@ O trecho é o que sobrou da concessão original da Concebra, que tinha 1.177 km.
 
 ## Por que acompanhar
 
-O Contorno de Goiânia é a obra de maior peso do pacote. Para empresas de engenharia, pavimentação, sinalização e fornecimento de materiais, a vitória da Lucena abre um ciclo de contratações que vai durar anos. Para o gestor público, o caso mostra que um contrato problemático pode ser reestruturado e voltar ao mercado com disputa real: foram três propostas.
+O Contorno de Goiânia é a obra de maior peso do pacote. Para empresas de engenharia, pavimentação, sinalização e fornecimento de materiais, o contrato, depois de assinado pelo vencedor habilitado, abre um ciclo de contratações que vai durar anos. Para o gestor público, o caso mostra que um contrato problemático pode ser reestruturado e voltar ao mercado com disputa real: foram três propostas.
 
-Fontes: [ANTT, resultado do leilão (11/12/2026)](https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/lucena-infraestrutura-vence-leilao-da-rota-do-pequi-com-desagio-de-12-60); [ANTT, notícia de 10 de dezembro de 2026](https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/antt-realiza-leilao-da-rota-do-pequi-nesta-sexta-feira-11-na-b3); [Ministério dos Transportes, aviso de pauta de 8 de dezembro de 2026](https://www.gov.br/transportes/pt-br/canais_atendimento/avisos-de-pauta/2026/12/rota-do-pequi-corredor-estrategico-entre-brasilia-e-goiania-vai-a-leilao-nesta-sexta-11).
+Fontes: [ANTT, prazo de análise ampliado (23/12/2026)](https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/antt-amplia-prazo-para-verificar-cumprimento-das-exigencias-do-leilao-da-rota-do-pequi); [ANTT, resultado do leilão (11/12/2026)](https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/lucena-infraestrutura-vence-leilao-da-rota-do-pequi-com-desagio-de-12-60); [ANTT, notícia de 10 de dezembro de 2026](https://www.gov.br/antt/pt-br/assuntos/ultimas-noticias-antt/antt-realiza-leilao-da-rota-do-pequi-nesta-sexta-feira-11-na-b3); [Ministério dos Transportes, aviso de pauta de 8 de dezembro de 2026](https://www.gov.br/transportes/pt-br/canais_atendimento/avisos-de-pauta/2026/12/rota-do-pequi-corredor-estrategico-entre-brasilia-e-goiania-vai-a-leilao-nesta-sexta-11).
