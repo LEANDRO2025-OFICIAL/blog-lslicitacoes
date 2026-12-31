@@ -3,6 +3,7 @@ titulo: Licitação exclusiva para ME e EPP deixa de ter teto de R$ 80 mil em 1�
 seo_titulo: LC 238/2026: licitação exclusiva para ME, EPP e MEI em 2027
 resumo: A LC 238/2026 liga o teto da licitação exclusiva para ME e EPP ao art. 75, I, da Lei 14.133 e cria a disputa só para MEI a partir de 1º de janeiro de 2027.
 data: 2026-12-28
+atualizado: 2026-12-31
 tags: Licitações
 publico: Órgãos e fornecedores
 leitura: 4
@@ -18,7 +19,7 @@ As mudanças estão no art. 8º da LC 238/2026, que altera os arts. 48 e 49 da L
 | ME e EPP (art. 48, I) | Itens de até R$ 80.000,00 | Itens de valor igual ou menor ao do art. 75, I, da Lei 14.133 |
 | Só MEI (art. 48, IV) | Não havia previsão | Itens de até metade do valor do art. 75, II, da Lei 14.133 |
 
-Pela [tabela em vigor em 2026](/noticias/valores-lei-14133-2026-decreto-12807/), o valor do art. 75, I, é de R$ 130.984,20. O do art. 75, II, é de R$ 65.492,11, e a metade dá cerca de R$ 32,7 mil. Esses números servem de referência: a Lei 14.133 manda atualizar os valores a cada 1º de janeiro (art. 182). Em busca feita hoje no Diário Oficial da União, não encontramos o ato com os valores de 2027.
+Pela [tabela de 2027](/noticias/valores-lei-14133-2027-portaria-mgi-10379/), publicada em 31 de dezembro de 2026 (Portaria MGI nº 10.379), o valor do art. 75, I, é de R$ 137.634,36. O do art. 75, II, é de R$ 68.817,19, e a metade dá cerca de R$ 34,4 mil.
 
 O limite do art. 75, I, trata de obras e serviços de engenharia na dispensa. Aqui ele serve só como medida de valor: a LC 238 não restringe a licitação exclusiva a esse tipo de objeto.
 
@@ -53,4 +54,4 @@ No início de atividade, a fração de mês conta como mês inteiro. O art. 3º 
 
 **Na empresa:** o enquadramento como ME, EPP ou MEI e a soma dos contratos públicos do ano. Encontrou edital de 2027 com o teto antigo? Veja o [prazo para impugnar o edital](/artigos/impugnacao-do-edital-prazo-art-164/).
 
-Fontes: [Lei Complementar nº 238/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm); [Lei Complementar nº 123/2006, arts. 18-A, 48 e 49](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm); [Lei nº 14.133/2021, arts. 4º, 75 e 182](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm); [Decreto nº 12.807/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12807.htm), todos no Planalto.
+Fontes: [Lei Complementar nº 238/2026](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm); [Lei Complementar nº 123/2006, arts. 18-A, 48 e 49](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm); [Lei nº 14.133/2021, arts. 4º, 75 e 182](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm); [Decreto nº 12.807/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12807.htm), no Planalto; [Portaria MGI nº 10.379/2026](https://www.in.gov.br/web/dou/-/portaria-mgi-n-10.379-de-30-de-dezembro-de-2026-753657504), no DOU.
