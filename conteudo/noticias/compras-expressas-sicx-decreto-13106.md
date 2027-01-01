@@ -2,6 +2,7 @@
 titulo: Compras expressas: como o governo federal vai comprar em formato de loja virtual
 resumo: O Decreto 13.106/2026 regulamenta o Sicx. Veja como o fornecedor entra, como as ofertas são ordenadas e em quanto tempo o produto precisa ser recebido.
 data: 2026-12-26
+atualizado: 2027-01-01
 tags: Licitações
 publico: Fornecedores
 leitura: 4
@@ -9,7 +10,7 @@ seo_titulo: Sicx: as compras expressas do governo federal
 ---
 O governo federal já tem regra para comprar bens e serviços padronizados em um ambiente parecido com o do comércio eletrônico. O **Decreto nº 13.106, de 24 de agosto de 2026**, regulamenta o Sistema de Compras Expressas, o **Sicx**. Segundo o próprio decreto, ele regulamenta o art. 79, inciso IV, da Lei nº 14.133/2021. O decreto está em vigor desde **8 de setembro de 2026** (art. 39).
 
-O sistema ainda não está pronto. Em novembro, o Ministério da Gestão abriu um chamamento público para receber doação de tecnologia e serviços e desenvolver a plataforma. Em 16 de novembro, o ministério suspendeu o chamamento por prazo indeterminado, para responder a pedidos de esclarecimento e avaliar melhorias. O edital será republicado e o prazo para propostas, reaberto. Não há data divulgada.
+O sistema ainda não está pronto. Em novembro, o Ministério da Gestão abriu um chamamento público para receber doação de tecnologia e serviços e desenvolver a plataforma, suspenso em 16 de novembro. Em 30 de dezembro de 2026 o edital foi republicado, com [propostas até 8 de fevereiro de 2027](/noticias/sicx-chamamento-reaberto-edital-mgi-2027/).
 
 ## Como o fornecedor entra
 
